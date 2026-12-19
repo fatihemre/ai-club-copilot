@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(app/src/**)",
+      "Edit(app/server/**)",
+      "Write(app/src/**)",
+      "Write(app/server/**)",
+      "Bash(cd app && npm run typecheck)",
+      "Bash(npm run typecheck)",
+      "Bash(npx tsc *)",
+      "Bash(ls *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(**/.env)",
+      "Bash(cat *.env*)",
+      "Bash(*printenv*)",
+      "Bash(env)"
+    ]
+  }
+}
