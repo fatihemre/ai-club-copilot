@@ -59,6 +59,7 @@ export const demoOutputs: { [M in ModuleId]: ModuleOutput<M> } = {
     },
   },
 
+  // @stage:communication
   communication: {
     instagramPost: `Bir fikrin var ama nereden başlayacağını bilmiyor musun?
 
@@ -114,6 +115,7 @@ Görüşmek dileğiyle,
       'Görsellerde kulüp ve üniversite logosu kullanımını kurumsal kimliğe göre kontrol edin.',
     ],
   },
+  // @stage:end
 
   event: {
     concept: {

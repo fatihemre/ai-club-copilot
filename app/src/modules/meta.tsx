@@ -5,10 +5,12 @@
 import { Megaphone } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { BrandIcon } from '../components/ui/Icon'
-import type { ModuleId } from '../shared/schemas'
+
+/** Ürünün altı modülü (altı tema). Henüz yazılmamış olanlar sidebar'da "Yakında" görünür. */
+export type ModuleKey = 'meeting' | 'communication' | 'event' | 'sponsor' | 'team' | 'impact'
 
 export type ModuleMeta = {
-  id: ModuleId
+  id: ModuleKey
   number: string
   /** Etkinliğin çalışma teması */
   theme: string
@@ -109,4 +111,4 @@ export const moduleMetas: ModuleMeta[] = [
   },
 ]
 
-export const metaById = Object.fromEntries(moduleMetas.map((m) => [m.id, m])) as Record<ModuleId, ModuleMeta>
+export const metaById = Object.fromEntries(moduleMetas.map((m) => [m.id, m])) as Record<ModuleKey, ModuleMeta>

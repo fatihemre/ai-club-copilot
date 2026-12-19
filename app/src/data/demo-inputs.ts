@@ -16,6 +16,7 @@ Sosyal medya duyurularını Elif hazırlayacak. İlk duyuru 5 Ocak'ta yapılacak
 Yusuf gönüllü çağrısını açacak, en az 15 gönüllü lazım.
 Konuşmacı listesi henüz netleşmedi, finaller haftasıyla çakışma ihtimali konuşuldu.`,
   },
+  // @stage:communication
   communication: {
     eventName: 'Fikirden Girişime: Kampüste Yapay Zekâ Zirvesi',
     description:
@@ -25,6 +26,8 @@ Konuşmacı listesi henüz netleşmedi, finaller haftasıyla çakışma ihtimali
     audience: 'Girişimcilikle ilgilenen üniversite öğrencileri',
     tone: 'Heyecanlı',
   },
+  // @stage:end
+
   event: {
     idea: 'Öğrencilerin yapay zekâ ile 24 saatte sosyal fayda odaklı prototip geliştirdiği bir kampüs hackathonu',
     audience: 'Farklı bölümlerden lisans öğrencileri (yazılım bilmeyenler dahil)',

@@ -24,7 +24,9 @@ function greeting() {
 
 const scenarios: { module: ModuleId; title: string; detail: string }[] = [
   { module: 'meeting', title: 'Dünkü komite toplantısını görev listesine çevir', detail: 'Notlar → kararlar, sorumlular, son tarihler' },
+  // @stage:communication
   { module: 'communication', title: 'Zirve için tüm kanallara duyuru hazırla', detail: 'Tek bilgi → 6 kanal içeriği' },
+  // @stage:end
   { module: 'event', title: 'Hackathon fikrini uygulanabilir plana dönüştür', detail: 'Fikir → takvim, roller, riskler' },
   { module: 'sponsor', title: 'Teknopark sponsorlarına ilk e-postayı yaz', detail: 'Değer önerisi → e-posta ve paketler' },
 ]
@@ -102,12 +104,14 @@ export function Dashboard() {
               <div className="font-serif text-[44px] leading-none font-medium">{daysLeft}</div>
               <div className="kicker mt-1 text-white/70">gün kaldı</div>
             </div>
+            {/* @stage:communication */}
             <button
               onClick={() => openScenario('communication')}
               className="flex cursor-pointer items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] uppercase hover:underline"
             >
               Duyuru hazırla <ArrowRight size={13} />
             </button>
+            {/* @stage:end */}
           </div>
         </div>
       </section>

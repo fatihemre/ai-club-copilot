@@ -6,22 +6,25 @@
  *   2. useGenerate(moduleId) ile AI çağrısı
  *   3. ModuleLayout: solda form, sağda çıktı kartları (OutputCard)
  */
+// @stage:chain
 import { ArrowRight, Megaphone } from 'lucide-react'
+import { Button } from '../../components/ui/Button'
+import { navigate } from '../../lib/router'
+import { sendTo } from '../../services/handoff'
+import { isAvailable } from '../registry'
+// @stage:end
 import { useState } from 'react'
 import { OutputCard } from '../../components/ai/OutputCard'
 import { ModuleLayout } from '../../components/ai/ModuleLayout'
 import { Badge, type BadgeTone } from '../../components/ui/Badge'
-import { Button } from '../../components/ui/Button'
 import { BulletList } from '../../components/ui/List'
 import { TextArea } from '../../components/ui/Field'
 import { DataTable, RiskList } from '../../components/ui/Table'
 import { demoInputs } from '../../data/demo-inputs'
-import { navigate } from '../../lib/router'
-import { sendTo, useHandoff } from '../../services/handoff'
+import { useHandoff } from '../../services/handoff'
 import { useGenerate } from '../../services/useGenerate'
 import type { ModuleInput, ModuleOutput } from '../../shared/schemas'
 import { metaById } from '../meta'
-import { isAvailable } from '../registry'
 
 type Input = ModuleInput<'meeting'>
 type Output = ModuleOutput<'meeting'>
@@ -99,11 +102,14 @@ function MeetingResult({ output }: { output: Output }) {
         <RiskList risks={output.risks} />
       </OutputCard>
 
+      {/* @stage:chain */}
       {output.eventBrief.hasEvent && isAvailable('communication') && <ChainToCommunication brief={output.eventBrief} />}
+      {/* @stage:end */}
     </>
   )
 }
 
+// @stage:chain
 /** İş akışı zinciri: toplantıdaki etkinlikten tek tıkla duyuru seti */
 function ChainToCommunication({ brief }: { brief: Output['eventBrief'] }) {
   function go() {
@@ -137,3 +143,4 @@ function ChainToCommunication({ brief }: { brief: Output['eventBrief'] }) {
     </div>
   )
 }
+// @stage:end

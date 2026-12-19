@@ -4,14 +4,13 @@ import { Sidebar } from './components/shell/Sidebar'
 import { useRoute } from './lib/router'
 import { ComingSoon } from './modules/ComingSoon'
 import { Dashboard } from './modules/dashboard/Dashboard'
-import { metaById } from './modules/meta'
+import { metaById, type ModuleKey } from './modules/meta'
 import { moduleComponents } from './modules/registry'
 import { Settings } from './modules/settings/Settings'
-import type { ModuleId } from './shared/schemas'
 
 function Page({ route }: { route: string }) {
   if (route === 'settings') return <Settings />
-  const meta = metaById[route as ModuleId]
+  const meta = metaById[route as ModuleKey]
   if (!meta) return <Dashboard />
   const Component = moduleComponents[meta.id]
   return Component ? <Component /> : <ComingSoon meta={meta} />

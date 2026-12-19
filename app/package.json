@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n web,api -c magenta,blue \"vite\" \"tsx watch --clear-screen=false server/index.ts\"",
+    "dev": "concurrently -k -n web,api -c magenta,blue \"vite\" \"tsx watch --clear-screen=false --include .env server/index.ts\"",
     "dev:web": "vite",
-    "dev:api": "tsx watch --clear-screen=false server/index.ts",
+    "dev:api": "tsx watch --clear-screen=false --include .env server/index.ts",
     "build": "tsc -b && tsc -p tsconfig.server.json && vite build",
     "typecheck": "tsc -b && tsc -p tsconfig.server.json",
     "lint": "oxlint",
