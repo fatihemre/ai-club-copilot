@@ -8,7 +8,7 @@
 
 | Klasör | Ne var |
 |---|---|
-| `presentation/` | HTML sunum (`index.html`), PDF'i ve konuşmacı notları |
+| `presentation/` | HTML sunum (`index.html`), her slaytında proje/fon logoları olan sürümü (`logolu.html`), PDF'leri ve konuşmacı notları |
 | `app/` | AI Club Copilot: öğrenci kulüpleri için 6 modüllü yapay zekâ asistanı |
 | `documentation/` | Canlı kodlama planı, komutlar, konuşma metni, demo verisi, sorun giderme, sahne komutları (`prompts/`) |
 | `scripts/` | Canlı kodlama aşamalarını (`stage-0…final`) üreten betik |
@@ -76,6 +76,12 @@ Yeni modül eklemenin adımları `CLAUDE.md`'de.
 | P | Sunucu penceresi (zamanlayıcı + sonraki slayt) |
 
 PDF: `presentation/presentation.pdf`.
+
+**Logolu sürüm:** `presentation/logolu.html` (PDF: `presentation-logolu.pdf`) her slaytın altında DijiKulüp, Türkiye Ulusal Ajansı, AB ve ortak kurum logolarını taşır. `index.html`'den üretilir; sunumu düzenledikten sonra:
+
+```bash
+python3 scripts/build_logo_deck.py --pdf
+```
 
 ## Canlı kodlama
 
