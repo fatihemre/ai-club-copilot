@@ -22,7 +22,7 @@ Kurgu kulüp: **İHÜ Dijital Gelecek Kulübü**. Tüm veriler **sentetiktir**.
 2. `server/modules/<id>.ts` oluştur (`defineModule`), `server/modules/index.ts`'e kaydet
 3. `demo-outputs.ts` ve `demo-inputs.ts`'e gerçekçi Türkçe örnek ekle
 4. Sayfayı `ModuleLayout` + `OutputCard` + `useGenerate` ile yaz, `registry.tsx`'e kaydet
-5. `npm run typecheck`
+5. `cd app && npm run typecheck` (proje kökünden)
 
 ## Tasarım kuralları (İHÜ kurumsal kimliği)
 - Renkler: **bordo** (birincil, `bg-bordo`), lacivert (ikincil), antrasit (metin/sidebar), zemin `bg-paper`. Gümüş yalnız ince çizgi.
@@ -40,4 +40,4 @@ Kurgu kulüp: **İHÜ Dijital Gelecek Kulübü**. Tüm veriler **sentetiktir**.
 
 ## Çalışma tarzı
 - Kısa ve odaklı değişiklikler yap; ilgisiz dosyalara dokunma.
-- Bitince `npm run typecheck` çalıştır ve ne yaptığını 3-4 maddeyle özetle.
+- Bitince `cd app && npm run typecheck` çalıştır ve ne yaptığını 3-4 maddeyle özetle.
