@@ -1,0 +1,112 @@
+/* AI Club Copilot — İbn Haldun Üniversitesi kurumsal kimliği üzerine kurulu tema.
+   Kaynak: ../ihu-kurumsal-kimlik/tokens (colors, typography, app.css arayüz katmanı) */
+
+/* Yazı tipleri projeye gömülüdür (internet yokken de çalışır; latin-ext Türkçe karakterleri içerir). */
+@import '@fontsource/eb-garamond/400.css';
+@import '@fontsource/eb-garamond/500.css';
+@import '@fontsource/eb-garamond/400-italic.css';
+@import '@fontsource/eb-garamond/500-italic.css';
+@import '@fontsource/ibm-plex-sans/300.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@import 'tailwindcss';
+
+/* EB Garamond rakamları eski-stildir; arayüzde serif başlıklardaki rakamlar IBM Plex Sans'tan alınır. */
+@font-face {
+  font-family: 'IHU Rakam';
+  font-style: normal;
+  font-weight: 400 800;
+  size-adjust: 95%;
+  src: local('IBM Plex Sans');
+  unicode-range: U+0030-0039, U+0025;
+}
+
+@theme {
+  /* Kurumsal renkler */
+  --color-bordo: #a10037;
+  --color-bordo-deep: #7e0a35;
+  --color-bordo-wash: #f6e9ee;
+  --color-lacivert: #00078e;
+  --color-antrasit: #343d45;
+  --color-silver: #8a8d8f;
+  --color-paper: #fcfbf8;
+  --color-stone: #e7e3db;
+  --color-stone-soft: #f3f0ea;
+  --color-ink: #2b3138;
+  --color-muted: #5a646d;
+
+  /* Arayüz katmanı */
+  --color-edge: #e4e0d8;
+  --color-edge-soft: #efece5;
+  --color-edge-strong: #cfc9be;
+  --color-field: #8a8d8f;
+  --color-shell: #343d45;
+  --color-shell-text: #edeae4;
+  --color-shell-muted: #a8b0b7;
+  --color-shell-hover: #414b54;
+  --color-shell-edge: #454f58;
+
+  /* Durum renkleri (tehlike kırmızı değil: bordo birincil eylemle karışmasın) */
+  --color-ok: #1f6b4a;
+  --color-ok-wash: #e8f2ec;
+  --color-warn: #96610a;
+  --color-warn-wash: #f7efdd;
+  --color-danger: #b4441a;
+  --color-danger-wash: #f8eae4;
+  --color-info: #00078e;
+  --color-info-wash: #e8e9f5;
+
+  /* Tipografi */
+  --font-serif: 'IHU Rakam', 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Köşe ve gölge: keskin, sıcak, düşük */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(40, 30, 20, 0.45);
+  --shadow-raised: 0 16px 34px -20px rgba(40, 30, 20, 0.55);
+
+  --animate-fade-in: fade-in 0.25s ease both;
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-paper font-sans text-[15px] leading-relaxed text-antrasit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-bordo);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-bordo-wash);
+  }
+}
+
+@layer components {
+  /* Mono kicker: "02 — İLETİŞİM" */
+  .kicker {
+    @apply font-mono text-[11px] font-medium tracking-[0.16em] uppercase;
+  }
+  /* Görsel yer tutucu: çapraz çizgili */
+  .ph-stripe {
+    background: repeating-linear-gradient(45deg, rgba(52, 61, 69, 0.06) 0 8px, rgba(52, 61, 69, 0) 8px 16px);
+  }
+  /* Gümüş ince ayraç (prestij aksanı) */
+  .rule-silver {
+    height: 1px;
+    background: linear-gradient(90deg, #8a8d8f, rgba(138, 141, 143, 0.15));
+  }
+}
