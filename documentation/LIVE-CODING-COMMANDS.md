@@ -26,7 +26,7 @@ cd ~/Workspace/YZ-Caginda-Ogrenci-Kulupleri-Sunum && claude
 ```
 
 Tarayıcıda:
-- Sekme 1: `presentation/logolu.html` (komisyonun istediği, her slaytta logolu sürüm; çift tıkla açılabilir) → **F** tam ekran. İkinci ekran varsa **P** ile sunucu penceresi.
+- Sekme 1: `presentation/index.html` (çift tıkla açılabilir) → **F** tam ekran. İkinci ekran varsa **P** ile sunucu penceresi.
 - Sekme 2: `http://localhost:5173` → sol altta **"Canlı · Claude API"** yazmalı.
 - Sekme 3: `claude.ai` → **giriş yapılmış**, boş yeni sohbet açık (bölüm 5 için).
 - Sekme 4: taktik kartları (`resources/ai-tactic-cards.html` ya da yayın adresi).

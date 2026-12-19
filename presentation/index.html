@@ -103,6 +103,14 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
   .fade,.chip{opacity:1!important;transform:none!important;transition:none!important}
   .progress,.counter,.notes-panel{display:none!important}
 }
+
+/* ───────── Her slaytın altında proje ve fon logoları (DijiKulüp, Erasmus+) ───────── */
+.slide > .inner{position:absolute;left:0;right:0;top:0;height:980px;overflow:hidden}
+.logo-band{position:absolute;left:0;right:0;bottom:0;height:100px;background:#fff;border-top:1px solid rgba(52,61,69,.12);
+  display:flex;align-items:center;justify-content:space-between;padding:0 128px}
+.logo-band .partners{height:54px}
+.logo-band .diji{height:66px}
+.counter{color:var(--silver)}
 </style>
 </head>
 <body>
@@ -110,12 +118,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 01 · KAPAK ════════════ -->
 <section class="slide on-bordo" data-title="Kapak">
+<div class="inner">
   <div class="frame"></div>
   <img class="wm" src="assets/brand/mark-white.svg" style="right:-60px;bottom:-120px;width:620px;opacity:.045" alt="">
   <div class="pad" style="padding:132px 150px">
     <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <img src="assets/brand/logo-white.svg" alt="İbn Haldun Üniversitesi" style="width:420px;margin-top:6px">
-      <img src="assets/brand/dijikulup-white.png" alt="DijiKulüp" style="height:150px;margin-top:-34px">
     </div>
     <div style="margin:auto 0">
       <div class="kicker fade">Öğrenci Kulüpleri ve Yapay Zekâ</div>
@@ -125,6 +133,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     </div>
     <div class="foot" style="left:150px;right:150px;bottom:110px"><span>DijiKulüp · İbn Haldun Üniversitesi</span><span class="sep"></span><span>20 Aralık 2026 · Sunum + Canlı Uygulama</span></div>
   </div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="0:20">
     <p>Merhaba, hoş geldiniz. Bugün size yapay zekâ araçlarını tek tek tanıtmayacağım.</p>
     <p>Bunun yerine bir öğrenci kulübünün çalışma biçiminin yapay zekâ ile nasıl değişebileceğini konuşacağız, sonra da birlikte küçük bir ürün geliştireceğiz.</p>
@@ -134,6 +148,7 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 02 · ARKADA ÇALIŞAN AJAN ════════════ -->
 <section class="slide on-dark" data-title="Arkada bir ajan çalışıyor">
+<div class="inner">
   <img class="wm" src="assets/brand/mark-white.svg" style="right:120px;top:120px;width:200px;opacity:.08" alt="">
   <div class="pad">
     <div class="kicker fade">Şu an, bu salonda</div>
@@ -146,6 +161,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
       <span style="color:rgba(255,255,255,.55)">İnsan · Siz ve ben</span>
     </div>
   </div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="0:30">
     <p>Az önce gördüğünüz şey bir sohbet değildi. Yapay zekâya bir iş tanımı verdim ve o şu an kendi başına çalışıyor.</p>
     <p>Bu konuşmanın ana fikri de bu: yapay zekâ artık sadece soru sorduğumuz bir araç değil, iş yaptırdığımız bir çalışma arkadaşı.</p>
@@ -154,6 +175,7 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 03 · ARAÇ ≠ SÜREÇ ════════════ -->
 <section class="slide" data-title="Araç kullanmak ≠ süreç dönüştürmek">
+<div class="inner">
   <div class="pad">
     <div class="kicker">01 — Değişen dünya</div>
     <h2 class="h2" style="margin-top:28px">Araç kullanmak, süreci <em>dönüştürmek</em> değildir.</h2>
@@ -180,6 +202,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     </div>
   </div>
   <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>03</span></div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="1:00">
     <p>Çoğumuz yapay zekâyı bir araç gibi kullanıyoruz: bir metin yazdırıyoruz, kopyalıyoruz, yapıştırıyoruz. Bu güzel, zaman kazandırıyor.</p>
     <p>Ama asıl fark, yapay zekâyı bir işin akışına yerleştirdiğimizde ortaya çıkıyor. Toplantıdan çıkan karar kendiliğinden göreve, görev de duyuruya dönüşüyorsa artık sadece hız kazanmıyoruz; çalışma biçimimiz değişiyor.</p>
@@ -189,6 +217,7 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 04 · İNSANIN ROLÜ ════════════ -->
 <section class="slide" data-title="İnsanın rolü">
+<div class="inner">
   <div class="pad">
     <div class="kicker">01 — Değişen dünya</div>
     <h2 class="h2" style="margin-top:28px;max-width:1500px">Yapay zekâ çağında değerimiz, ne yaptığımızdan çok neye <em>karar</em> verdiğimizde.</h2>
@@ -212,6 +241,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     </div>
   </div>
   <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>04</span></div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="0:45">
     <p>Peki bu durumda biz ne yapıyoruz? Üç şey: problemi doğru tanımlıyoruz, yapay zekâya doğru bağlamı veriyoruz ve sonucu denetliyoruz.</p>
     <p>Bu üçü de yazılım bilgisi gerektirmiyor. Bir kulüp yöneticisinin zaten her gün yaptığı şeyler.</p>
@@ -220,6 +255,7 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 05 · GERÇEK PROBLEMLER ════════════ -->
 <section class="slide on-stone" data-title="Kulüplerin gerçek problemleri">
+<div class="inner">
   <div class="pad">
     <div class="kicker">02 — Kulüplerin gerçek hayatı</div>
     <h2 class="h2" style="margin-top:28px">Tanıdık <em>geldi</em> mi?</h2>
@@ -236,6 +272,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     </div>
   </div>
   <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>05</span></div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="1:15">
     <p>Bir kulüpte görev aldıysanız bunların çoğunu yaşamışsınızdır. Salona sor: "Hangisi sizin kulübünüzde en çok yaşanıyor?" (2-3 cevap al.)</p>
     <p>Dikkat ederseniz bunların hiçbiri "fikir eksikliği" değil. Hepsi operasyon: bilgi taşıma, yeniden yazma, hatırlama, takip etme.</p>
@@ -245,6 +287,7 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 06 · ETKİNLİĞİN ANATOMİSİ ════════════ -->
 <section class="slide" data-title="Bir etkinliğin anatomisi">
+<div class="inner">
   <div class="pad">
     <div class="kicker">02 — Kulüplerin gerçek hayatı</div>
     <h2 class="h2" style="margin-top:28px;max-width:1450px">Bir etkinlik için kaç farklı belge, duyuru ve <em>iletişim</em> hazırlıyorsunuz?</h2>
@@ -259,6 +302,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     </div>
   </div>
   <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>06</span></div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="1:00">
     <p><b>Salona soru:</b> "Bir öğrenci kulübünün etkinlik düzenlemek için yaptığı işleri düşünün. Bir etkinlik için kaç farklı belge, duyuru ve iletişim çalışması yapmanız gerekiyor?" (Birkaç tahmin al.)</p>
     <p>Bizim saydığımız 21. Ama asıl önemli olan sayı değil: Instagram gönderisi, WhatsApp duyurusu, e-posta daveti... hepsi aynı bilgiden çıkıyor. Tarih, yer, konu, kitle.</p>
@@ -268,6 +317,7 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 07 · ALTI TEMA ════════════ -->
 <section class="slide" data-title="Altı temada yapay zekâ fırsatları">
+<div class="inner">
   <div class="pad" style="padding-top:92px">
     <div class="kicker">03 — Altı temada fırsatlar</div>
     <h2 class="h2" style="margin-top:24px">Her tema için bir <em>çalışma arkadaşı</em>.</h2>
@@ -281,6 +331,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     </div>
   </div>
   <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>07</span></div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="1:30">
     <p>Bugünkü etkinliğin altı çalışma teması var; her biri için yapay zekânın somut bir karşılığı var.</p>
     <p>Hepsini tek tek anlatmayacağım; her birinin hazır prompt'larını sonunda vereceğim 20 taktik kartında bulacaksınız.</p>
@@ -291,6 +347,7 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 08 · MERDİVEN ════════════ -->
 <section class="slide" data-title="Prompt'tan ajana">
+<div class="inner">
   <div class="pad" style="padding-top:92px">
     <div class="kicker">04 — Çalışma modelinin değişimi</div>
     <h2 class="h2" style="margin-top:24px">Aynı iş, dört <em>olgunluk</em> seviyesi.</h2>
@@ -316,6 +373,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     </div>
   </div>
   <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>08</span></div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="1:30">
     <p>Bu kavramları teknik ders gibi değil, tek bir iş üzerinden anlatayım: zirvenin duyurusu.</p>
     <p><b>Prompt:</b> iyi bir istek yazmak. Herkesin başladığı yer. <b>Bağlam:</b> kulübü her seferinde yeniden anlatmamak; bir kez yazıyoruz, yapay zekâ hep biliyor. Birazdan bunun gerçek bir dosyasını göstereceğim.</p>
@@ -326,6 +389,7 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 09 · HUMAN IN THE LOOP ════════════ -->
 <section class="slide on-dark" data-title="Son söz insanın">
+<div class="inner">
   <div class="pad">
     <div class="kicker">04 — Human in the Loop · YZ destekli karar</div>
     <h2 class="h1" style="margin-top:32px">Son söz <em>insanın</em>.</h2>
@@ -339,6 +403,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     </div>
   </div>
   <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>09</span></div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="0:45">
     <p>Human in the loop, yani döngüde insan: yapay zekâ önerir ve hazırlar; insan karar verir ve onaylar.</p>
     <p>Yapay zekâ destekli karar da bu demek: yapay zekâ seçenekleri ve gerekçeleri ortaya koyar, ama finaller haftasının ne zaman olduğunu, hocanın hangi gün müsait olduğunu bilen sizsiniz.</p>
@@ -348,6 +418,7 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 10 · GÜVENLİK VE ETİK ════════════ -->
 <section class="slide" data-title="Güvenlik ve etik">
+<div class="inner">
   <div class="pad">
     <div class="kicker">04 — Sorumlu kullanım</div>
     <h2 class="h2" style="margin-top:28px">Hız kazanırken <em>güveni</em> kaybetmemek.</h2>
@@ -363,6 +434,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     </div>
   </div>
   <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>10</span></div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="1:15">
     <p>Hızlanmanın bir bedeli olmamalı. Sekiz kural; en önemlileri ilk ikisi: üyelerinizin kişisel verisi size emanet. Bir gönüllü listesini telefon numaralarıyla birlikte bir yapay zekâ aracına yapıştırmayın.</p>
     <p>Halüsinasyon: yapay zekâ emin görünerek yanlış söyleyebilir. Bugün göreceğiniz uygulama, bilmediği konuşmacı adını uydurmak yerine köşeli parantez koyacak şekilde ayarlandı.</p>
@@ -372,12 +449,19 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 11 · ALINTI ════════════ -->
 <section class="slide on-stone" data-title="Ana fikir">
+<div class="inner">
   <img class="wm" src="assets/brand/mark-bordo.svg" style="left:110px;top:110px;width:120px;opacity:.14" alt="">
   <div class="pad" style="justify-content:center;padding:0 200px">
     <p class="fade" style="font-family:var(--serif);font-size:84px;line-height:1.15;color:var(--ink);letter-spacing:-.01em">Yapay zekâya bir şey <em style="color:var(--bordo)">yazdırmak</em> başka, yapay zekâyı bir iş sürecinin <em style="color:var(--bordo)">parçası</em> hâline getirmek başka.</p>
     <div class="rule fade d1"></div>
     <div class="kicker fade d2" style="color:var(--muted)">Bugünün ana fikri</div>
   </div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="0:30">
     <p>Bugün aklınızda tek bir cümle kalacaksa bu olsun. (Kısa bir duraklama.)</p>
   </aside>
@@ -385,6 +469,7 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 12 · CANLI UYGULAMAYA GEÇİŞ ════════════ -->
 <section class="slide on-bordo" data-title="Canlı uygulamaya geçiş">
+<div class="inner">
   <div class="frame"></div>
   <img class="wm" src="assets/brand/mark-white.svg" style="right:-40px;bottom:-90px;width:520px;opacity:.045" alt="">
   <div class="pad" style="padding:140px 150px">
@@ -393,6 +478,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     <h2 class="h1 fade d2" style="margin-top:26px;max-width:1550px">Şimdi bir kulübün gerçek problemlerini çözen küçük bir dijital çalışma arkadaşını <em>birlikte</em> geliştirelim.</h2>
     <div class="foot" style="left:150px;right:150px;bottom:110px"><span>Önce: arka plandaki ajan ne yaptı?</span><span class="sep"></span><span>Terminale geçiyoruz</span></div>
   </div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="0:30">
     <p>Bu cümleyi söyle, sonra tarayıcıya geç: localhost:5173. Önce ajanın yaptığı dashboard'u göster.</p>
     <p>Ajan bitmediyse: "Hâlâ çalışıyor, bakın ne yapıyor" de ve terminali göster. Bozulduysa: <code>git checkout -f stage-1</code>.</p>
@@ -401,6 +492,7 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 13 · YARIN, CLAUDE'DA ════════════ -->
 <section class="slide" data-title="Yarın, Claude'da">
+<div class="inner">
   <div class="pad">
     <div class="kicker">06 — Yarın kulübünüzde</div>
     <h2 class="h1" style="margin-top:24px">Uygulama yazmadan, <em>Claude</em> ile.</h2>
@@ -425,6 +517,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     </div>
   </div>
   <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>13</span></div>
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+
   <aside class="notes" data-time="6:00">
     <p>Bu slaytı göster, sonra tarayıcıda claude.ai'ye geç (giriş önceden yapılmış olsun).</p>
     <p>1) Kart 04'ün doldurulmuş hâlini (LIVE-CODING-COMMANDS.md → "Claude'da yarın") yapıştır: "Kulübümüzü bir kez tanıttım."</p>
@@ -436,10 +534,10 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 
 <!-- ════════════ 14 · KAPANIŞ ════════════ -->
 <section class="slide" data-title="Kapanış">
+<div class="inner">
   <div class="pad">
     <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <img src="assets/brand/logo-primary.svg" alt="İbn Haldun Üniversitesi" style="width:300px;margin-top:4px">
-      <img src="assets/brand/dijikulup.png" alt="DijiKulüp" style="height:110px;margin-top:-24px">
     </div>
     <div style="display:grid;grid-template-columns:1fr 360px;gap:110px;margin:auto 0 40px;align-items:end">
       <div>
@@ -453,9 +551,12 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
       </div>
     </div>
   </div>
-  <div style="position:absolute;left:128px;right:128px;bottom:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:center">
-    <img src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı, Avrupa Birliği tarafından finanse edilmektedir, İbn Haldun Üniversitesi, İstanbul Gelişim Üniversitesi, STMÜ, SİDER" style="height:62px;mix-blend-mode:multiply">
+</div>
+  <div class="logo-band">
+    <img class="partners" src="assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+    <img class="diji" src="assets/brand/dijikulup.png" alt="DijiKulüp">
   </div>
+
   <aside class="notes" data-time="2:00">
     <p>"Artık sadece yapay zekâya soru sormuyoruz. Bir iş sürecini yapay zekâ ile yeniden tasarlıyoruz."</p>
     <p>Kapanış cümlesini oku. QR kodu göster: 20 taktik kartı, altı temada, hepsi kopyalanabilir prompt'larla.</p>
