@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yapay Zekâ Çağında Öğrenci Kulüpleri · DijiKulüp · İbn Haldun Üniversitesi</title>
+<meta name="description" content="Öğrenci kulüpleri için 20 yapay zekâ taktik kartı, sunum ve AI Club Copilot kaynak kodu.">
+<link rel="icon" href="presentation/assets/brand/mark-bordo.svg">
+<link rel="stylesheet" href="presentation/assets/fonts/eb-garamond/400.css">
+<link rel="stylesheet" href="presentation/assets/fonts/eb-garamond/400-italic.css">
+<link rel="stylesheet" href="presentation/assets/fonts/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="presentation/assets/fonts/ibm-plex-sans/500.css">
+<link rel="stylesheet" href="presentation/assets/fonts/ibm-plex-mono/500.css">
+<style>
+:root{--bordo:#A10037;--ink:#22282E;--muted:#5E666E;--paper:#FCFBF8;--edge:#E2DED6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:40px 20px 48px}
+.kicker{font:500 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--bordo)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.head img.ihu{height:30px}.head img.diji{height:56px}
+h1{font:400 44px/1.08 "EB Garamond",Georgia,serif;letter-spacing:-.01em;margin:44px 0 12px}
+h1 em{color:var(--bordo)}
+.lede{color:var(--muted);font-size:17px;max-width:620px}
+.rule{width:48px;height:2px;background:var(--bordo);margin:26px 0 30px}
+.main{display:block;background:var(--bordo);color:#fff;text-decoration:none;border-radius:8px;padding:28px 30px}
+.main .kicker{color:rgba(255,255,255,.75)}
+.main h2{font:400 32px/1.1 "EB Garamond",Georgia,serif;margin:10px 0 6px}
+.main p{color:rgba(255,255,255,.85);font-size:15px}
+.main span.go{display:inline-block;margin-top:16px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.item{display:block;background:#fff;border:1px solid var(--edge);border-radius:8px;padding:20px 22px;text-decoration:none;color:var(--ink)}
+.item:hover,.main:hover{box-shadow:0 10px 30px -18px rgba(40,30,20,.5)}
+.item h3{font:400 23px/1.15 "EB Garamond",Georgia,serif;margin-top:6px}
+.item p{color:var(--muted);font-size:14px;margin-top:4px}
+.note{margin-top:28px;font-size:13px;color:var(--muted)}
+.partners{margin-top:40px;padding-top:20px;border-top:1px solid var(--edge);text-align:center}
+.partners img{width:100%;max-width:760px;mix-blend-mode:multiply}
+@media (max-width:640px){h1{font-size:34px}.grid{grid-template-columns:1fr}.head img.diji{height:44px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head">
+    <img class="ihu" src="presentation/assets/brand/logo-primary.svg" alt="İbn Haldun Üniversitesi">
+    <img class="diji" src="presentation/assets/brand/dijikulup.png" alt="DijiKulüp">
+  </div>
+  <div class="kicker" style="margin-top:44px">DijiKulüp · 20 Aralık 2026</div>
+  <h1 style="margin-top:12px">Yapay Zekâ Çağında Öğrenci Kulüpleri: daha az operasyon, daha fazla <em>etki</em>.</h1>
+  <p class="lede">Oturumun bütün malzemeleri burada. Taktik kartlarındaki komutları kopyalayıp claude.ai'de kendi kulübünüzün bilgileriyle deneyebilirsiniz.</p>
+  <div class="rule"></div>
+
+  <a class="main" href="resources/ai-tactic-cards.html">
+    <span class="kicker">Buradan başlayın</span>
+    <h2>Öğrenci Kulüpleri İçin 20 Yapay Zekâ Taktik Kartı</h2>
+    <p>Altı temada kopyalanabilir komutlar: toplantı notları, duyurular, sponsorluk, gönüllüler, etkinlik planı, etki raporu.</p>
+    <span class="go">Kartları aç →</span>
+  </a>
+
+  <div class="grid">
+    <a class="item" href="resources/ai-tactic-cards.pdf"><span class="kicker">PDF</span><h3>Taktik kartları</h3><p>Yazdırmak için A4, 12 sayfa</p></a>
+    <a class="item" href="presentation/logolu.html"><span class="kicker">Sunum</span><h3>Slaytlar</h3><p>Tarayıcıda; ok tuşlarıyla gezinin</p></a>
+    <a class="item" href="presentation/presentation-logolu.pdf"><span class="kicker">PDF</span><h3>Sunum</h3><p>14 slayt</p></a>
+    <a class="item" href="https://github.com/fatihemre/ai-club-copilot"><span class="kicker">Kaynak kod</span><h3>AI Club Copilot</h3><p>Canlı kodlamada geliştirilen uygulama</p></a>
+  </div>
+
+  <p class="note">Örneklerdeki kulüp, kişiler ve sayılar kurgusaldır. Yapay zekâ çıktıları taslaktır; paylaşmadan önce bir insan kontrol etmelidir. Kişisel veri girmeyin.</p>
+
+  <div class="partners">
+    <img src="presentation/assets/brand/funding-partners.png" alt="Türkiye Ulusal Ajansı · Avrupa Birliği tarafından finanse edilmektedir · İbn Haldun Üniversitesi · İstanbul Gelişim Üniversitesi · STMÜ · SİDER">
+  </div>
+</main>
+</body>
+</html>
