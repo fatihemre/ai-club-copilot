@@ -16,17 +16,6 @@ Sosyal medya duyurularını Elif hazırlayacak. İlk duyuru 5 Ocak'ta yapılacak
 Yusuf gönüllü çağrısını açacak, en az 15 gönüllü lazım.
 Konuşmacı listesi henüz netleşmedi, finaller haftasıyla çakışma ihtimali konuşuldu.`,
   },
-  // @stage:communication
-  communication: {
-    eventName: 'Fikirden Girişime: Kampüste Yapay Zekâ Zirvesi',
-    description:
-      'Yapay zekâ ile ürün geliştiren genç girişimciler, yatırımcılar ve akademisyenlerle bir gün. Panel, 3 dakikalık fikir sunumları ve networking.',
-    date: '15 Ocak 2027, Cuma · 13.00–18.00',
-    location: 'İHÜ Başakşehir Kampüsü, Konferans Salonu',
-    audience: 'Girişimcilikle ilgilenen üniversite öğrencileri',
-    tone: 'Heyecanlı',
-  },
-  // @stage:end
 
   event: {
     idea: 'Öğrencilerin yapay zekâ ile 24 saatte sosyal fayda odaklı prototip geliştirdiği bir kampüs hackathonu',

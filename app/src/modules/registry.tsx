@@ -4,9 +4,6 @@
  */
 import type { ComponentType } from 'react'
 import type { ModuleKey } from './meta'
-// @stage:communication
-import { CommunicationModule } from './communication/CommunicationModule'
-// @stage:end
 import { EventModule } from './event/EventModule'
 import { ImpactModule } from './impact/ImpactModule'
 import { MeetingModule } from './meeting/MeetingModule'
@@ -15,9 +12,6 @@ import { TeamModule } from './team/TeamModule'
 
 export const moduleComponents: Partial<Record<ModuleKey, ComponentType>> = {
   meeting: MeetingModule,
-  // @stage:communication
-  communication: CommunicationModule,
-  // @stage:end
   event: EventModule,
   sponsor: SponsorModule,
   team: TeamModule,

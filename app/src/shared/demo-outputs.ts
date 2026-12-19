@@ -59,63 +59,6 @@ export const demoOutputs: { [M in ModuleId]: ModuleOutput<M> } = {
     },
   },
 
-  // @stage:communication
-  communication: {
-    instagramPost: `Bir fikrin var ama nereden başlayacağını bilmiyor musun?
-
-"Fikirden Girişime: Kampüste Yapay Zekâ Zirvesi"nde yapay zekâ ile ürün geliştiren genç girişimciler, yatırımcılar ve akademisyenlerle aynı salondayız.
-
-Panel · 3 dakikalık fikir sunumları · Networking
-
-15 Ocak 2027, Cuma · 13.00–18.00
-İHÜ Başakşehir Kampüsü, Konferans Salonu
-
-Kayıt linki profilde. Fikrini de getir!
-
-#İHÜ #DijitalGelecek #YapayZekâ #Girişimcilik #KampüsteYZ`,
-    instagramStory: [
-      'Fikrin var mı? 💡 15 Ocak\'ta onu sahneye taşıyoruz.',
-      'Panel + 3 dakikalık fikir sunumları + networking · 13.00–18.00 · İHÜ Konferans Salonu',
-      'Kontenjan sınırlı! Kayıt için yukarı kaydır →',
-    ],
-    whatsapp: `📣 *Fikirden Girişime: Kampüste Yapay Zekâ Zirvesi*
-
-🗓 15 Ocak 2027, Cuma · 13.00–18.00
-📍 İHÜ Başakşehir Kampüsü, Konferans Salonu
-
-Yapay zekâ ile ürün geliştiren girişimciler, yatırımcılar ve akademisyenler kampüste. Fikir sunumu yapmak isteyenler kayıt formunda belirtsin!
-
-Kayıt: [link]`,
-    email: {
-      subject: 'Davet: Fikirden Girişime — Kampüste Yapay Zekâ Zirvesi (15 Ocak)',
-      body: `Merhaba,
-
-İHÜ Dijital Gelecek Kulübü olarak sizi 15 Ocak 2027 Cuma günü 13.00–18.00 saatleri arasında İHÜ Başakşehir Kampüsü Konferans Salonu'nda düzenleyeceğimiz "Fikirden Girişime: Kampüste Yapay Zekâ Zirvesi"ne davet ediyoruz.
-
-Programda yapay zekâ ile ürün geliştiren girişimcilerin katılacağı bir panel, öğrencilerin 3 dakikalık fikir sunumları ve networking oturumu yer alıyor.
-
-Katılım ücretsizdir; kontenjan sınırlı olduğu için kayıt gereklidir: [kayıt linki]
-
-Görüşmek dileğiyle,
-İHÜ Dijital Gelecek Kulübü`,
-    },
-    linkedin: `Üniversite öğrencilerinin fikirlerini yapay zekâ ile gerçeğe dönüştürebildiği bir dönemdeyiz.
-
-İHÜ Dijital Gelecek Kulübü olarak 15 Ocak 2027'de "Fikirden Girişime: Kampüste Yapay Zekâ Zirvesi"ni düzenliyoruz. Girişimciler, yatırımcılar ve akademisyenlerle bir araya gelecek; öğrencilerin fikir sunumlarını dinleyeceğiz.
-
-📍 İHÜ Başakşehir Kampüsü · 13.00–18.00
-
-#Girişimcilik #YapayZekâ #ÜniversiteKulüpleri`,
-    shortDescription:
-      'Yapay zekâ ile ürün geliştiren girişimciler, yatırımcılar ve akademisyenlerle panel, fikir sunumları ve networking: 15 Ocak 2027, İHÜ Başakşehir Kampüsü.',
-    reviewChecklist: [
-      'Kayıt linkini ekleyin ve test edin.',
-      'Panelist isimleri kesinleşmeden isim vermeyin.',
-      'Salon onayının alındığını teyit edin.',
-      'Görsellerde kulüp ve üniversite logosu kullanımını kurumsal kimliğe göre kontrol edin.',
-    ],
-  },
-  // @stage:end
 
   event: {
     concept: {

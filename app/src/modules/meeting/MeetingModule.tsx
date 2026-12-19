@@ -6,13 +6,6 @@
  *   2. useGenerate(moduleId) ile AI çağrısı
  *   3. ModuleLayout: solda form, sağda çıktı kartları (OutputCard)
  */
-// @stage:chain
-import { ArrowRight, Megaphone } from 'lucide-react'
-import { Button } from '../../components/ui/Button'
-import { navigate } from '../../lib/router'
-import { sendTo } from '../../services/handoff'
-import { isAvailable } from '../registry'
-// @stage:end
 import { useState } from 'react'
 import { OutputCard } from '../../components/ai/OutputCard'
 import { ModuleLayout } from '../../components/ai/ModuleLayout'
@@ -102,45 +95,7 @@ function MeetingResult({ output }: { output: Output }) {
         <RiskList risks={output.risks} />
       </OutputCard>
 
-      {/* @stage:chain */}
-      {output.eventBrief.hasEvent && isAvailable('communication') && <ChainToCommunication brief={output.eventBrief} />}
-      {/* @stage:end */}
     </>
   )
 }
 
-// @stage:chain
-/** İş akışı zinciri: toplantıdaki etkinlikten tek tıkla duyuru seti */
-function ChainToCommunication({ brief }: { brief: Output['eventBrief'] }) {
-  function go() {
-    sendTo('communication', {
-      from: 'Toplantı Asistanı',
-      autoRun: true,
-      input: {
-        eventName: brief.name,
-        description: brief.description,
-        date: brief.date,
-        location: brief.location,
-        audience: brief.audience,
-        tone: 'Heyecanlı',
-      },
-    })
-    navigate('communication')
-  }
-
-  return (
-    <div className="animate-fade-in flex flex-col items-start gap-4 rounded-lg bg-antrasit p-6 text-white md:flex-row md:items-center md:justify-between">
-      <div>
-        <div className="kicker mb-2 text-shell-muted">Sonraki adım · iş akışı</div>
-        <p className="font-serif text-[22px] leading-snug">
-          Bu toplantıda <em className="text-[#e06b87]">“{brief.name}”</em> planlandı.
-        </p>
-        <p className="mt-1 text-sm text-shell-text/80">Etkinlik bilgisini İletişim Asistanı'na aktarıp tüm duyuruları tek tıkla hazırlayın.</p>
-      </div>
-      <Button onClick={go} size="lg" icon={<Megaphone size={15} />} className="shrink-0">
-        Duyuru setini oluştur <ArrowRight size={14} />
-      </Button>
-    </div>
-  )
-}
-// @stage:end
