@@ -42,6 +42,10 @@ def build() -> None:
     s, n = re.subn(r'\n  <div style="position:absolute;left:128px;right:128px;bottom:40px;[^>]*>\s*<img src="assets/brand/funding-partners\.png"[^>]*>\s*</div>', "", s)
     assert n == 1, "kapanıştaki logo şeridi bulunamadı"
 
+    # ilk ve son slayttaki sağ üst DijiKulüp logosu alt şeritte zaten var → kaldır
+    s, n = re.subn(r'\n\s*<img src="assets/brand/dijikulup(?:-white)?\.png"[^>]*>', "", s)
+    assert n == 2, f"sağ üst DijiKulüp logoları: {n}"
+
     s = s.replace("</style>", CSS + "</style>", 1)
     s = s.replace("new BroadcastChannel('ihu-deck')", "new BroadcastChannel('ihu-deck-logolu')")
     s = s.replace("'ihu-presenter'", "'ihu-presenter-logolu'")
