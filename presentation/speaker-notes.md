@@ -8,7 +8,9 @@ Kısayollar: ← → / boşluk gezinme · N notlar · F tam ekran · P sunucu pe
 
 ## 1. Yapay Zekâ Çağında Öğrenci Kulüpleri  ·  0:20
 
-Merhaba, hoş geldiniz. Bugün size yapay zekâ araçlarını tek tek tanıtmayacağım.
+Merhaba, hoş geldiniz. (Unvan satırını göster:) "Eskiden yazılım mühendisiydim, sonra mimar oldum. Yapay zekâyla şimdi ne olduğumu ben de bilmiyorum; unvanım hâlâ güncelleniyor. Bilmediğim bir şeyi de uydurmadım: köşeli parantez bıraktım. Bunu birazdan yapay zekâya da öğreteceğiz."
+
+Bugün size yapay zekâ araçlarını tek tek tanıtmayacağım.
 
 Bunun yerine bir öğrenci kulübünün çalışma biçiminin yapay zekâ ile nasıl değişebileceğini konuşacağız, sonra da birlikte küçük bir ürün geliştireceğiz.
 
@@ -104,7 +106,7 @@ Bu slaytı göster, sonra tarayıcıda claude.ai'ye geç (giriş önceden yapıl
 
 2) Aynı sohbette Kart 01'i ve toplantı notunu yapıştır. Sonucu uygulamadakiyle karşılaştır: "Uygulama bunu otomatikleştiriyor; ama siz yarın bunu tek başınıza yapabilirsiniz."
 
-3) Çıktıda [belirlenecek] yazan yerleri göster: "Bilmediğini uydurmadı. Bunu ona biz söyledik."
+3) Çıktıda [belirlenecek] yazan yerleri göster: "Bilmediğini uydurmadı. Bunu ona biz söyledik. Kapaktaki unvanımı hatırlayın: ben de aynısını yapmıştım."
 
 Salondan bilgisayarı olanlar QR ile kartları açıp kendi kulüplerinin bir notuyla denesin (ücretsiz Claude hesabı yeterli).
 

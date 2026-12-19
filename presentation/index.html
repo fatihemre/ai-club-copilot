@@ -94,6 +94,28 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
 .pv-time b{font-family:var(--mono);font-size:44px;font-weight:500;color:#fff}
 .pv-time span{font-family:var(--mono);font-size:15px;color:#97a0a8}
 
+
+/* ───────── Kapak: unvan esprisi ───────── */
+.title-x{position:relative;white-space:nowrap;color:rgba(255,255,255,.62)}
+.title-x::after{content:"";position:absolute;left:-2px;right:-2px;top:54%;height:2px;background:rgba(255,255,255,.85);transform:scaleX(0);transform-origin:left center}
+.slide.active .title-x.x1::after{animation:strike .45s ease-out 1.3s forwards}
+.slide.active .title-x.x2::after{animation:strike .45s ease-out 2.0s forwards}
+.title-tbd{font-family:var(--mono);font-size:27px;font-weight:500;letter-spacing:.02em;color:#fff;opacity:0;margin-left:6px}
+.slide.active .title-tbd{animation:appear .6s ease 2.7s forwards}
+.updating{display:flex;align-items:center;gap:14px;margin-top:18px;font-family:var(--mono);font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.72);opacity:0}
+.slide.active .updating{animation:appear .6s ease 3.4s forwards}
+.updating .pulse{width:11px;height:11px;border-radius:50%;background:#4fbf8b;box-shadow:0 0 0 5px rgba(79,191,139,.2)}
+.slide.active .updating .pulse{animation:pulse 1.6s ease-in-out 3.4s infinite}
+.updating .dots span{opacity:.15}
+.slide.active .updating .dots span{animation:dot 1.4s ease-in-out infinite}
+.slide.active .updating .dots span:nth-child(1){animation-delay:3.6s}
+.slide.active .updating .dots span:nth-child(2){animation-delay:3.8s}
+.slide.active .updating .dots span:nth-child(3){animation-delay:4.0s}
+@keyframes strike{to{transform:scaleX(1)}}
+@keyframes appear{to{opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(79,191,139,.2)}50%{box-shadow:0 0 0 11px rgba(79,191,139,0)}}
+@keyframes dot{0%,100%{opacity:.15}40%{opacity:1}}
+
 /* ───────── Yazdırma / PDF ───────── */
 @media print{
   @page{size:1920px 1080px;margin:0}
@@ -102,6 +124,9 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
   .slide{position:relative;opacity:1!important;visibility:visible!important;width:1920px;height:1080px;page-break-after:always;break-after:page}
   .fade,.chip{opacity:1!important;transform:none!important;transition:none!important}
   .progress,.counter,.notes-panel{display:none!important}
+  .title-x::after{transform:scaleX(1)!important;animation:none!important}
+  .title-tbd,.updating{opacity:1!important;animation:none!important}
+  .updating .dots span{opacity:1!important;animation:none!important}
 }
 
 /* ───────── Her slaytın altında proje ve fon logoları (DijiKulüp, Erasmus+) ───────── */
@@ -129,7 +154,10 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
       <div class="kicker fade">Öğrenci Kulüpleri ve Yapay Zekâ</div>
       <h1 class="h1 fade d1" style="font-size:128px;margin-top:34px;max-width:1500px">Yapay Zekâ Çağında Öğrenci Kulüpleri</h1>
       <p class="fade d2" style="font-family:var(--serif);font-size:54px;margin-top:30px;color:rgba(255,255,255,.9)">Daha az operasyon, daha fazla <em>etki</em>.</p>
-      <p class="fade d3" style="font-size:32px;font-weight:500;margin-top:64px;letter-spacing:.01em">Fatih Emre Öner <span style="font-weight:300;color:rgba(255,255,255,.78)">· Kıdemli Yazılım Mimarı</span></p>
+      <div class="fade d3" style="margin-top:64px">
+        <p style="font-size:32px;font-weight:500;letter-spacing:.01em">Fatih Emre Öner <span style="font-weight:300;color:rgba(255,255,255,.78)">· Kıdemli Yazılım <span class="title-x x1">Mühendisi</span> <span class="title-x x2">Mimarı</span></span><span class="title-tbd">[belirlenecek]</span></p>
+        <div class="updating"><span class="pulse"></span><span>Unvan güncelleniyor<span class="dots"><span>.</span><span>.</span><span>.</span></span></span></div>
+      </div>
     </div>
     <div class="foot" style="left:150px;right:150px;bottom:110px"><span>DijiKulüp · İbn Haldun Üniversitesi</span><span class="sep"></span><span>20 Aralık 2026 · Sunum + Canlı Uygulama</span></div>
   </div>
@@ -140,7 +168,8 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
   </div>
 
   <aside class="notes" data-time="0:20">
-    <p>Merhaba, hoş geldiniz. Bugün size yapay zekâ araçlarını tek tek tanıtmayacağım.</p>
+    <p>Merhaba, hoş geldiniz. (Unvan satırını göster:) "Eskiden yazılım mühendisiydim, sonra mimar oldum. Yapay zekâyla şimdi ne olduğumu ben de bilmiyorum; unvanım hâlâ güncelleniyor. Bilmediğim bir şeyi de uydurmadım: köşeli parantez bıraktım. Bunu birazdan yapay zekâya da öğreteceğiz."</p>
+    <p>Bugün size yapay zekâ araçlarını tek tek tanıtmayacağım.</p>
     <p>Bunun yerine bir öğrenci kulübünün çalışma biçiminin yapay zekâ ile nasıl değişebileceğini konuşacağız, sonra da birlikte küçük bir ürün geliştireceğiz.</p>
     <p><b>Öncesinde:</b> Terminalde Claude Code açık; dashboard komutunu (01-dashboard) yapıştır, Enter'a bas, sonra bu slayta dön.</p>
   </aside>
@@ -527,7 +556,7 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     <p>Bu slaytı göster, sonra tarayıcıda claude.ai'ye geç (giriş önceden yapılmış olsun).</p>
     <p>1) Kart 04'ün doldurulmuş hâlini (LIVE-CODING-COMMANDS.md → "Claude'da yarın") yapıştır: "Kulübümüzü bir kez tanıttım."</p>
     <p>2) Aynı sohbette Kart 01'i ve toplantı notunu yapıştır. Sonucu uygulamadakiyle karşılaştır: "Uygulama bunu otomatikleştiriyor; ama siz yarın bunu tek başınıza yapabilirsiniz."</p>
-    <p>3) Çıktıda [belirlenecek] yazan yerleri göster: "Bilmediğini uydurmadı. Bunu ona biz söyledik."</p>
+    <p>3) Çıktıda [belirlenecek] yazan yerleri göster: "Bilmediğini uydurmadı. Bunu ona biz söyledik. Kapaktaki unvanımı hatırlayın: ben de aynısını yapmıştım."</p>
     <p>Salondan bilgisayarı olanlar QR ile kartları açıp kendi kulüplerinin bir notuyla denesin (ücretsiz Claude hesabı yeterli).</p>
   </aside>
 </section>
