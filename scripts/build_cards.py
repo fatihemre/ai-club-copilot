@@ -341,7 +341,7 @@ assert len(CARDS) == 20
 def build_md() -> str:
     out = ["# Öğrenci Kulüpleri İçin 20 Yapay Zekâ Taktik Kartı", "",
            "*Yapay Zekâ Çağında Öğrenci Kulüpleri: Daha Az Operasyon, Daha Fazla Etki* · İbn Haldun Üniversitesi · Aralık 2026", "",
-           "Köşeli parantez içindeki yerleri kendi bilgilerinizle doldurun. Komutlar Claude, ChatGPT, Gemini gibi sohbet asistanlarının hepsinde çalışır.", "",
+           "Köşeli parantez içindeki yerleri kendi bilgilerinizle doldurun. Komutlar claude.ai için hazırlandı; ücretsiz bir Claude hesabıyla da kullanılabilir. Önce kulübünüzün bağlam dosyasını (kart 04) hazırlayıp her sohbetin başına ekleyin ya da bir Claude projesinin talimatlarına koyun.", "",
            "## Beş temel kural", ""]
     out += [f"{i}. **{t}.** {d}" for i, (t, d) in enumerate(RULES, 1)]
     current = None
@@ -476,7 +476,7 @@ footer.page{{margin-top:48px;padding-top:16px;border-top:1px solid var(--silver)
       <span class="kicker">Başlamadan önce</span>
       <h3>Beş temel <em>kural</em></h3>
       <ol>{rules}</ol>
-      <p>Komutlar Claude, ChatGPT, Gemini gibi sohbet asistanlarının hepsinde çalışır. En iyi sonuç için önce kulübünüzün bağlam dosyasını (kart 04) hazırlayıp her sohbetin başına ekleyin.</p>
+      <p>Komutlar claude.ai için hazırlandı; ücretsiz bir Claude hesabıyla da kullanılabilir. En iyi sonuç için önce kulübünüzün bağlam dosyasını (kart 04) hazırlayıp her sohbetin başına ekleyin ya da bir Claude projesinin talimatlarına koyun.</p>
     </div>
     <div class="panel">
       <span class="kicker">İçindekiler</span>

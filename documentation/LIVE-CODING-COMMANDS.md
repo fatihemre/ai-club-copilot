@@ -28,6 +28,8 @@ cd ~/Workspace/YZ-Caginda-Ogrenci-Kulupleri-Sunum && claude
 Tarayıcıda:
 - Sekme 1: `presentation/index.html` (çift tıkla açılabilir) → **F** tam ekran. İkinci ekran varsa **P** ile sunucu penceresi.
 - Sekme 2: `http://localhost:5173` → sol altta **"Canlı · Claude API"** yazmalı.
+- Sekme 3: `claude.ai` → **giriş yapılmış**, boş yeni sohbet açık (bölüm 5 için).
+- Sekme 4: taktik kartları (`resources/ai-tactic-cards.html` ya da yayın adresi).
 - Ayarlar'da "Geçmişi temizle" ile önceki provaların taslaklarını sil.
 
 Ekran ayarları: terminal yazı boyutu büyük (⌘+ birkaç kez), tarayıcı yakınlaştırma %110–125, bildirimler kapalı (Rahatsız Etme).
@@ -76,7 +78,7 @@ Her içerik ayrı bir kartta, kopyalama butonuyla görünsün. Hikâye kareleri 
 
 Bitince: tarayıcıda sol menüde **İletişim Asistanı** açılır (sayfa kendiliğinden yenilenir). Salondan bir etkinlik fikri al → forma yaz → **Oluştur**.
 
-## 3. İyileştirme
+## 3. İyileştirme (yalnızca süre artarsa)
 
 ```text
 Çıktıları birlikte değerlendirdik. İletişim asistanında şunları iyileştir:
@@ -98,6 +100,47 @@ git add -A && git commit -qm "canlı kodlama" ; git checkout -f final
 
 Uygulamada: **Toplantı Asistanı → Örnek veri → Oluştur** → sonucun altında **"Duyuru setini oluştur"** → iletişim modülü dolu açılır ve kendiliğinden üretir.
 
+## 5. Yarın, Claude'da (slayt 13 → claude.ai)
+
+Slayt 13'ü göster, sonra claude.ai sekmesine geç. Yeni sohbete **önce bağlamı** yapıştır (kart 04'ün kulübümüz için doldurulmuş hâli):
+
+```text
+Kulübümüz hakkında (bundan sonraki bütün isteklerde bunu dikkate al):
+- Kulüp: İHÜ Dijital Gelecek Kulübü. Amacımız öğrencilerin yapay zekâ ve girişimcilikle tanışmasını sağlamak.
+- Kitle: farklı bölümlerden lisans öğrencileri; çoğu yazılım bilmiyor.
+- Ton: samimi ama özenli; kısa cümleler; "siz" yerine "sen" diye hitap ederiz.
+- Kurallar: kişisel veri (telefon, e-posta, öğrenci no) yazılmaz; bilmediğin bilgiyi uydurma, [köşeli parantez] bırak; sponsorlar ve sonuçlar hakkında doğrulanmamış iddia yok.
+- Ekip rolleri: başkan, sponsorluk, mekân/lojistik, sosyal medya, gönüllü koordinasyonu.
+```
+
+Sonra **aynı sohbette** kart 01'i toplantı notuyla birlikte yapıştır:
+
+```text
+Aşağıda öğrenci kulübümüzün toplantı notları var. Bunları şu başlıklarla düzenle:
+1. Üç cümlelik özet
+2. Alınan kararlar (madde madde)
+3. Görev tablosu: görev | sorumlu | son tarih | durum
+4. Açık kalan konular ve riskler
+5. Bir sonraki toplantının gündemi
+
+Kurallar: Notta geçmeyen sorumlu veya tarih uydurma; bilinmiyorsa [belirlenecek] yaz. Tarihleri GG.AA biçiminde ver.
+
+Notlar:
+Etkinlik komitesi toplantısı — 22 Aralık
+Katılanlar: Zeynep, Ayşe, Mehmet, Elif, Yusuf
+
+Etkinlik komitesi 15 Ocak tarihinde girişimcilik etkinliği yapmaya karar verdi. Adı "Fikirden Girişime: Kampüste Yapay Zekâ Zirvesi" olacak, yaklaşık 150 kişi bekliyoruz.
+Sponsorluk için Ayşe üç şirketle görüşecek.
+Mekân için Mehmet üniversite yönetimiyle iletişime geçecek, konferans salonu ilk tercih.
+Sosyal medya duyurularını Elif hazırlayacak. İlk duyuru 5 Ocak'ta yapılacak.
+Yusuf gönüllü çağrısını açacak, en az 15 gönüllü lazım.
+Konuşmacı listesi henüz netleşmedi, finaller haftasıyla çakışma ihtimali konuşuldu.
+```
+
+Gösterilecekler: tablo, `[belirlenecek]` yazan yerler (uydurmadı), "finaller haftası" riski. İsterseniz ardından tek satır: `Şimdi bu kararlara göre bir WhatsApp duyurusu yaz.` → bağlamdaki "sen" hitabını ve tonu kullandığını göster.
+
+> Kişisel hesabınızda sohbet geçmişi ekranda görünür. Sahneden önce kenar çubuğunu kapatın ya da sunum için ayrı bir hesap/profil kullanın.
+
 ## Kurtarma komutları
 
 Hepsi Claude Code'dan çıktıktan sonra, ikinci terminalde. `-f` yerel değişiklikleri atar; canlı denemeyi saklamak istersen önce `git add -A && git commit -qm deneme`.
@@ -110,6 +153,7 @@ Hepsi Claude Code'dan çıktıktan sonra, ikinci terminalde. `-f` yerel değişi
 | Her şeyi baştan (prova için) | `git checkout -f -B canli stage-0` |
 | Sayfa boş / garip | Tarayıcıda ⌘⇧R; olmazsa `npm run dev`'i Ctrl+C ile durdurup yeniden başlat |
 | İnternet / API yok | Ayarlar → **Demo modunu zorla** (çıktılar "Demo" etiketiyle gelir) |
+| claude.ai açılmıyor / yavaş | Aynı iki metni uygulamadaki Toplantı Asistanı ile göster: "Uygulama da arka planda aynı şeyi yapıyor." |
 
 ## Etkinlikten sonra
 

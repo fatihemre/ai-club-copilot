@@ -2,7 +2,7 @@
 
 *Yapay Zekâ Çağında Öğrenci Kulüpleri: Daha Az Operasyon, Daha Fazla Etki* · İbn Haldun Üniversitesi · Aralık 2026
 
-Köşeli parantez içindeki yerleri kendi bilgilerinizle doldurun. Komutlar Claude, ChatGPT, Gemini gibi sohbet asistanlarının hepsinde çalışır.
+Köşeli parantez içindeki yerleri kendi bilgilerinizle doldurun. Komutlar claude.ai için hazırlandı; ücretsiz bir Claude hesabıyla da kullanılabilir. Önce kulübünüzün bağlam dosyasını (kart 04) hazırlayıp her sohbetin başına ekleyin ya da bir Claude projesinin talimatlarına koyun.
 
 ## Beş temel kural
 

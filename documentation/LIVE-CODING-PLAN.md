@@ -25,14 +25,14 @@ Aşama farkları: `stage-0→1` yalnızca `Dashboard.tsx`; `stage-1→2` 8 dosya
 | Dk | Bölüm | Ekran | Yapılan |
 |---|---|---|---|
 | 0–1 | Açılış | Terminal | `01-dashboard` komutunu Claude Code'a yapıştır, Enter. "O çalışırken biz konuşalım." |
-| 1–13 | Sunum | Tarayıcı (deck) | 13 slayt. Slayt 6'da salona "kaç belge?" sorusu. |
+| 1–13 | Sunum | Tarayıcı (deck) | Slayt 1–12. Slayt 6'da salona "kaç belge?" sorusu. |
 | 13–17 | Perde açılışı | Terminal → uygulama | Ajanın özetini oku, dashboard'u göster. `CLAUDE.md`'yi aç: "Neden tutarlı çalıştı? Bağlam." |
-| 17–29 | İletişim Asistanı | Terminal + uygulama | `02-iletisim-asistani` komutu. Ajan çalışırken şema ve system prompt'u anlat. Bitince salondan bir etkinlik fikri al, canlı API ile üret. |
-| 29–35 | İyileştirme | Uygulama → terminal | Çıktıyı birlikte eleştir (emoji fazlası vb.). `03-iyilestirme` komutu. Yeniden üret, farkı göster. "Son söz insanın." |
-| 35–42 | Süreç dönüşümü | Uygulama | `final`'e geç. Toplantı notu → görevler → tek tıkla duyuru seti. Diğer 4 modülde hızlı tur. |
-| 42–45 | Kapanış | Deck (slayt 13) | Kapanış cümlesi + QR → 20 taktik kartı |
-| 45–50 | Soru-cevap | | |
-| 50–60 | Tampon | | |
+| 17–28 | İletişim Asistanı | Terminal + uygulama | `02-iletisim-asistani` komutu. Ajan çalışırken şema ve system prompt'u anlat. Bitince salondan bir etkinlik fikri al, canlı API ile üret. |
+| 28–34 | Süreç dönüşümü | Uygulama | Çıktıyı birlikte kısaca eleştir. `final`'e geç. Toplantı notu → görevler → tek tıkla duyuru seti. Diğer 4 modülü yalnızca menüden göster. |
+| 34–41 | **Yarın, Claude'da** | Deck (slayt 13) → claude.ai | Uygulama yazmadan aynı işi claude.ai'de göster: bağlam (kart 04) + toplantı notu (kart 01). Bilgisayarı olanlar QR ile kartları açıp kendi notlarıyla dener. |
+| 41–44 | Kapanış | Deck (slayt 14) | Kapanış cümlesi + QR → 20 taktik kartı |
+| 44–52 | Soru-cevap | | |
+| 52–60 | Tampon | | Süre artarsa: `03-iyilestirme` komutu (emoji kuralı + Reels senaryosu) |
 
 ## Provada ölçülen süreler (Claude Code, Opus 5.5)
 
@@ -48,11 +48,11 @@ Süreler kısa olduğu için 02 komutu sırasında anlatılacak konular hazır o
 
 ## Öncelik sırası (zaman daralırsa)
 
-1. Perde açılışı (dashboard) — **atlanmaz**, konuşmanın kancası.
-2. Final zinciri (toplantı → duyuru seti) — **atlanmaz**, "süreç dönüşümü" mesajı burada.
-3. İletişim Asistanı canlı kodlama — gerekirse `stage-2`'ye geçip yalnızca üretimi göster.
-4. İyileştirme turu — ilk kısaltılacak bölüm.
-5. Diğer 4 modül turu — süre yoksa tek cümleyle geç.
+1. **Yarın, Claude'da** — **atlanmaz**. Komitenin beklentisi: rutin kulüp işlerinin Claude ile uygulamalı gösterilmesi. Katılımcıların ertesi gün kendi başlarına yapacakları şey bu.
+2. Perde açılışı (dashboard) — **atlanmaz**, konuşmanın kancası.
+3. Final zinciri (toplantı → duyuru seti) — **atlanmaz**, "süreç dönüşümü" mesajı burada.
+4. İletişim Asistanı canlı kodlama — gerekirse `stage-2`'ye geçip yalnızca üretimi göster.
+5. Diğer 4 modül turu ve `03` iyileştirme — yalnızca süre artarsa.
 
 ## Etik ve güvenlik (sahnede de görünür)
 

@@ -1,6 +1,8 @@
 # Konuşmacı Notları — Yapay Zekâ Çağında Öğrenci Kulüpleri
 
-İbn Haldun Üniversitesi · 20 Aralık 2026 · Sunum 10–15 dk + canlı kodlama + soru-cevap
+DijiKulüp · İbn Haldun Üniversitesi · 20 Aralık 2026, 12.00–13.00 · Medya ve Etkinlik Merkezi
+
+Slayt 1–12 sunumun başında, 13–14 canlı uygulamadan sonra gösterilir. Akış: documentation/LIVE-CODING-PLAN.md
 
 Kısayollar: ← → / boşluk gezinme · N notlar · F tam ekran · P sunucu penceresi (zamanlayıcı + sonraki slayt)
 
@@ -56,7 +58,7 @@ Hepsini tek tek anlatmayacağım; her birinin hazır prompt'larını sonunda ver
 
 Bordo olan kutu bugün canlı kodlayacağımız modül: İletişim. Diğerleri de uygulamanın içinde hazır, sonda kısaca göstereceğim.
 
-Araç isimleri örnek; önemli olan araç değil, hangi işi kime devrettiğiniz.
+Kartlardaki her şeyi Claude ile, ücretsiz bir hesapla bile yapabilirsiniz. Alttaki numaralar taktik kartlarını gösteriyor; sonda QR ile vereceğim.
 
 ## 8. Aynı iş, dört olgunluk seviyesi.  ·  1:30
 
@@ -84,7 +86,7 @@ Halüsinasyon: yapay zekâ emin görünerek yanlış söyleyebilir. Bugün göre
 
 Ve API anahtarı: sahnede de göreceksiniz, kodun içinde değil, sadece sunucuda duruyor.
 
-## 11. Slayt 11  ·  0:30
+## 11. Yapay zekâya bir şey yazdırmak başka, yapay zekâyı bir iş sürecinin parçası hâli  ·  0:30
 
 Bugün aklınızda tek bir cümle kalacaksa bu olsun. (Kısa bir duraklama.)
 
@@ -94,7 +96,19 @@ Bu cümleyi söyle, sonra tarayıcıya geç: localhost:5173. Önce ajanın yapt�
 
 Ajan bitmediyse: "Hâlâ çalışıyor, bakın ne yapıyor" de ve terminali göster. Bozulduysa: git checkout -f stage-1.
 
-## 13. Slayt 13  ·  2:00
+## 13. Uygulama yazmadan, Claude ile.  ·  6:00
+
+Bu slaytı göster, sonra tarayıcıda claude.ai'ye geç (giriş önceden yapılmış olsun).
+
+1) Kart 04'ün doldurulmuş hâlini (LIVE-CODING-COMMANDS.md → "Claude'da yarın") yapıştır: "Kulübümüzü bir kez tanıttım."
+
+2) Aynı sohbette Kart 01'i ve toplantı notunu yapıştır. Sonucu uygulamadakiyle karşılaştır: "Uygulama bunu otomatikleştiriyor; ama siz yarın bunu tek başınıza yapabilirsiniz."
+
+3) Çıktıda [belirlenecek] yazan yerleri göster: "Bilmediğini uydurmadı. Bunu ona biz söyledik."
+
+Salondan bilgisayarı olanlar QR ile kartları açıp kendi kulüplerinin bir notuyla denesin (ücretsiz Claude hesabı yeterli).
+
+## 14. Yapay zekâyı kullanmak için yazılımcı olmanız gerekmiyor. Bir problemi doğru tan  ·  2:00
 
 "Artık sadece yapay zekâya soru sormuyoruz. Bir iş sürecini yapay zekâ ile yeniden tasarlıyoruz."
 
