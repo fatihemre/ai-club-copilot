@@ -53,6 +53,28 @@ export const MeetingOutputSchema = z.object({
     .describe('Notlarda bir etkinlik geçiyorsa duyuru üretmek için özet bilgisi'),
 })
 
+/* ─────────────────── 2. İletişim ve İçerik Asistanı ─────────────────── */
+
+export const ToneSchema = z.enum(['Samimi', 'Kurumsal', 'Heyecanlı', 'Akademik'])
+
+export const CommunicationInputSchema = z.object({
+  eventName: z.string().min(1),
+  description: z.string().min(1),
+  date: z.string(),
+  location: z.string(),
+  audience: z.string(),
+  tone: ToneSchema,
+})
+
+export const CommunicationOutputSchema = z.object({
+  instagramPost: z.string().describe('Instagram gönderi metni, sonunda hashtagler'),
+  instagramStory: z.array(z.string()).describe('3 kareden oluşan hikâye metinleri'),
+  whatsapp: z.string().describe('WhatsApp grup duyurusu, kısa ve okunaklı'),
+  email: EmailSchema.describe('E-posta daveti'),
+  linkedin: z.string().describe('LinkedIn paylaşımı'),
+  shortDescription: z.string().describe('Etkinlik platformları için 1-2 cümlelik açıklama'),
+  reviewChecklist: z.array(z.string()).describe('Yayınlamadan önce insanın kontrol etmesi gerekenler'),
+})
 
 /* ─────────────────── 3. Etkinlik Tasarım Asistanı ─────────────────── */
 
@@ -153,6 +175,7 @@ export const ImpactOutputSchema = z.object({
 
 export const moduleSchemas = {
   meeting: { input: MeetingInputSchema, output: MeetingOutputSchema },
+  communication: { input: CommunicationInputSchema, output: CommunicationOutputSchema },
   event: { input: EventInputSchema, output: EventOutputSchema },
   sponsor: { input: SponsorInputSchema, output: SponsorOutputSchema },
   team: { input: TeamInputSchema, output: TeamOutputSchema },
