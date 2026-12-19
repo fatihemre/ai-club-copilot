@@ -1,0 +1,14 @@
+Kulübümüz için AI Club Copilot'un ana ekranını, yani Dashboard'u tasarla (app/src/modules/dashboard/Dashboard.tsx).
+
+Kullanıcı açtığında şu soruyu görsün: "Bugün kulübünüz için ne yapmak istersiniz?"
+
+Ekranda olsun:
+- Kulüp başkanına selam ve kısa bir karşılama (bilgiler data/club.ts'te)
+- Yaklaşan etkinlik kartı ve etkinliğe kaç gün kaldığı
+- Kulübün sayıları: üye, gönüllü, oluşturulan taslak sayısı (services/history)
+- Altı asistanın kartları (modules/meta.tsx); henüz hazır olmayanlar "Yakında" görünsün
+- Örnek kullanım senaryoları: tıklanınca ilgili modül örnek veriyle dolu açılsın (services/handoff → sendTo, lib/router → navigate)
+- Son oluşturulan çıktılar; hiç yoksa zarif bir boş durum
+- Yapay zekâ ile çalışma önerileri (3 kısa kart)
+
+CLAUDE.md'deki İHÜ tasarım kurallarına uy, mevcut bileşenleri kullan, yeni paket ekleme. Bitince typecheck çalıştır.

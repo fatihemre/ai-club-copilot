@@ -1,0 +1,3 @@
+Çıktıları birlikte değerlendirdik. İletişim asistanında şunları iyileştir:
+1. System prompt'a ekle: Instagram ve WhatsApp metinlerinde en fazla 3 emoji kullanılsın, e-posta ve LinkedIn'de hiç emoji olmasın.
+2. Yeni bir çıktı ekle: 30 saniyelik Reels / TikTok video senaryosu (sahne sahne: görüntü + söylenecek metin). Bunu da ayrı bir kartta göster ve demo çıktısına da ekle.

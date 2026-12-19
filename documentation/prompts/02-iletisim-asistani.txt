@@ -1,0 +1,14 @@
+Şimdi İletişim ve İçerik Asistanı modülünü ekle (id: communication). CLAUDE.md'deki "Yeni modül eklemek" adımlarını izle, Toplantı Asistanı'nı referans al.
+
+Girdi: etkinlik adı, açıklaması, tarih, yer, hedef kitle ve iletişim tonu (Samimi, Kurumsal, Heyecanlı, Akademik).
+
+Yapay zekâ tek bu bilgiden şunları üretsin:
+- Instagram gönderisi
+- 3 karelik Instagram hikâyesi
+- WhatsApp duyurusu
+- E-posta daveti (konu + metin)
+- LinkedIn paylaşımı
+- Kısa etkinlik açıklaması
+- Yayınlamadan önce bir insanın kontrol etmesi gerekenler listesi
+
+Her içerik ayrı bir kartta, kopyalama butonuyla görünsün. Hikâye kareleri telefon ekranı oranında, bordo zeminli küçük kartlar olsun.

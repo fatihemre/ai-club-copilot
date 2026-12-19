@@ -19,7 +19,9 @@ function Page({ route }: { route: string }) {
 export default function App() {
   const route = useRoute()
   const [menuOpen, setMenuOpen] = useState(false)
-  useEffect(() => window.scrollTo({ top: 0 }), [route])
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [route])
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[272px_1fr]">

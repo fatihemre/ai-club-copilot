@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yapay Zekâ Çağında Öğrenci Kulüpleri · İbn Haldun Üniversitesi</title>
+<link rel="icon" href="assets/brand/mark-bordo.svg">
+<link rel="stylesheet" href="assets/fonts/eb-garamond/400.css">
+<link rel="stylesheet" href="assets/fonts/eb-garamond/500.css">
+<link rel="stylesheet" href="assets/fonts/eb-garamond/400-italic.css">
+<link rel="stylesheet" href="assets/fonts/eb-garamond/500-italic.css">
+<link rel="stylesheet" href="assets/fonts/ibm-plex-sans/300.css">
+<link rel="stylesheet" href="assets/fonts/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="assets/fonts/ibm-plex-sans/500.css">
+<link rel="stylesheet" href="assets/fonts/ibm-plex-sans/600.css">
+<link rel="stylesheet" href="assets/fonts/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="assets/fonts/ibm-plex-mono/500.css">
+<style>
+/* ───────── İHÜ kurumsal kimlik token'ları ───────── */
+:root{
+  --bordo:#A10037; --bordo-deep:#7E0A35; --bordo-light:#E06B87; --lacivert:#00078E; --antrasit:#343D45;
+  --silver:#8A8D8F; --silver-soft:#B9BBBC; --paper:#FCFBF8; --stone:#E7E3DB; --stone-soft:#F3F0EA; --ink:#2B3138; --muted:#5a646d;
+  --line:rgba(52,61,69,.16); --line-soft:rgba(52,61,69,.09);
+  --serif:'IHU Rakam','EB Garamond',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@font-face{font-family:'IHU Rakam';font-weight:400 800;size-adjust:95%;src:local('IBM Plex Sans');unicode-range:U+0030-0039,U+0025,U+002B;}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#111417;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);color:var(--antrasit)}
+
+/* ───────── Sahne: 1920×1080, pencereye ölçeklenir ───────── */
+.deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;background:var(--paper);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.slide.active{opacity:1;visibility:visible}
+.slide .notes{display:none}
+
+/* ortak düzen */
+.pad{position:absolute;inset:0;padding:104px 128px 120px;display:flex;flex-direction:column}
+.kicker{font-family:var(--mono);font-size:20px;letter-spacing:.28em;text-transform:uppercase;color:var(--bordo);font-weight:500}
+.h1{font-family:var(--serif);font-weight:500;font-size:96px;line-height:1.02;letter-spacing:-.015em;color:var(--ink)}
+.h2{font-family:var(--serif);font-weight:500;font-size:72px;line-height:1.06;letter-spacing:-.01em;color:var(--ink)}
+.h1 em,.h2 em{font-style:italic;color:var(--bordo)}
+.rule{width:64px;height:3px;background:var(--bordo);margin:36px 0}
+.lede{font-size:30px;line-height:1.5;color:var(--muted);font-weight:300;max-width:1300px}
+.foot{position:absolute;left:128px;right:128px;bottom:48px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
+.foot .sep{flex:1;height:1px;margin:0 28px;background:linear-gradient(90deg,var(--silver),rgba(138,141,143,.1))}
+.wm{position:absolute;pointer-events:none}
+
+/* koyu zeminler */
+.on-bordo{background:var(--bordo);color:#fff}
+.on-dark{background:var(--antrasit);color:#fff}
+.on-stone{background:var(--stone)}
+.on-bordo .h1,.on-bordo .h2,.on-dark .h1,.on-dark .h2{color:#fff}
+.on-bordo .kicker,.on-dark .kicker{color:rgba(255,255,255,.72)}
+.on-dark .h1 em,.on-dark .h2 em{color:var(--bordo-light)}
+.on-bordo .h1 em,.on-bordo .h2 em{color:#fff}
+.on-bordo .foot,.on-dark .foot{color:rgba(255,255,255,.6)}
+.on-bordo .foot .sep,.on-dark .foot .sep{background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.06))}
+.frame{position:absolute;inset:48px;border:1px solid rgba(255,255,255,.26);pointer-events:none}
+
+/* bileşenler */
+.grid{display:grid;gap:28px}
+.card{background:#fff;border:1px solid #e4e0d8;border-radius:8px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 48px -30px rgba(40,30,20,.45)}
+.num{font-family:var(--mono);font-size:18px;color:var(--silver);letter-spacing:.08em}
+.chip{display:inline-flex;align-items:center;padding:12px 20px;border:1px solid var(--line);border-radius:4px;font-size:22px;color:var(--ink);background:#fff;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.slide.active .chip{opacity:1;transform:none}
+
+/* hareket: yalnız ölçülü fade (kurumsal kimlik) */
+.fade{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+.slide.active .fade{opacity:1;transform:none}
+.d1{transition-delay:.15s!important}.d2{transition-delay:.3s!important}.d3{transition-delay:.45s!important}.d4{transition-delay:.6s!important}.d5{transition-delay:.75s!important}.d6{transition-delay:.9s!important}
+
+/* ilerleme çubuğu + sayaç */
+.progress{position:fixed;left:0;bottom:0;height:3px;background:var(--bordo);transition:width .3s ease;z-index:10}
+.counter{position:fixed;right:18px;bottom:12px;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.45);letter-spacing:.1em;z-index:10}
+
+/* notlar paneli (N) */
+.notes-panel{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(21,25,29,.96);color:#edeae4;padding:22px 32px 30px;font-size:17px;line-height:1.6;transform:translateY(100%);transition:transform .25s ease;z-index:20;border-top:2px solid var(--bordo)}
+.notes-panel.open{transform:none}
+.notes-panel .meta{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a8b0b7;margin-bottom:10px}
+.notes-panel p{margin-bottom:8px}
+
+/* ───────── Sunucu görünümü (P) ───────── */
+body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--sans)}
+.pv{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;padding:28px;height:100vh}
+.pv-col{display:flex;flex-direction:column;gap:18px;min-height:0}
+.pv-label{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#97a0a8}
+.pv-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#000}
+.pv-frame .deck{left:0;top:0}
+.pv-notes{flex:1;overflow:auto;font-size:21px;line-height:1.6;background:#1e242a;border-radius:6px;padding:22px 26px}
+.pv-notes p{margin-bottom:12px}
+.pv-time{display:flex;gap:28px;align-items:baseline}
+.pv-time b{font-family:var(--mono);font-size:44px;font-weight:500;color:#fff}
+.pv-time span{font-family:var(--mono);font-size:15px;color:#97a0a8}
+
+/* ───────── Yazdırma / PDF ───────── */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;background:#fff;height:auto}
+  .deck{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{position:relative;opacity:1!important;visibility:visible!important;width:1920px;height:1080px;page-break-after:always;break-after:page}
+  .fade,.chip{opacity:1!important;transform:none!important;transition:none!important}
+  .progress,.counter,.notes-panel{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ════════════ 01 · KAPAK ════════════ -->
+<section class="slide on-bordo" data-title="Kapak">
+  <div class="frame"></div>
+  <img class="wm" src="assets/brand/mark-white.svg" style="right:-120px;bottom:-160px;width:820px;opacity:.07" alt="">
+  <div class="pad" style="padding:132px 150px">
+    <img src="assets/brand/logo-white.svg" alt="İbn Haldun Üniversitesi" style="width:420px">
+    <div style="margin:auto 0">
+      <div class="kicker fade">Öğrenci Kulüpleri ve Yapay Zekâ</div>
+      <h1 class="h1 fade d1" style="font-size:128px;margin-top:34px;max-width:1500px">Yapay Zekâ Çağında Öğrenci Kulüpleri</h1>
+      <p class="fade d2" style="font-family:var(--serif);font-size:54px;margin-top:30px;color:rgba(255,255,255,.9)">Daha az operasyon, daha fazla <em>etki</em>.</p>
+    </div>
+    <div class="foot" style="left:150px;right:150px;bottom:110px"><span>İbn Haldun Üniversitesi</span><span class="sep"></span><span>Sunum + Canlı Kodlama · 2026</span></div>
+  </div>
+  <aside class="notes" data-time="0:20">
+    <p>Merhaba, hoş geldiniz. Bugün size yapay zekâ araçlarını tek tek tanıtmayacağım.</p>
+    <p>Bunun yerine bir öğrenci kulübünün çalışma biçiminin yapay zekâ ile nasıl değişebileceğini konuşacağız, sonra da birlikte küçük bir ürün geliştireceğiz.</p>
+    <p><b>Öncesinde:</b> Terminalde Claude Code açık; dashboard komutunu (01-dashboard) yapıştır, Enter'a bas, sonra bu slayta dön.</p>
+  </aside>
+</section>
+
+<!-- ════════════ 02 · ARKADA ÇALIŞAN AJAN ════════════ -->
+<section class="slide on-dark" data-title="Arkada bir ajan çalışıyor">
+  <img class="wm" src="assets/brand/mark-white.svg" style="right:120px;top:120px;width:200px;opacity:.08" alt="">
+  <div class="pad">
+    <div class="kicker fade">Şu an, bu salonda</div>
+    <h2 class="h1 fade d1" style="margin-top:40px;max-width:1550px">Konuşmaya başlamadan önce bir yapay zekâ ajanına bir <em>görev</em> verdim.</h2>
+    <div class="rule fade d2" style="background:var(--bordo-light)"></div>
+    <p class="lede fade d2" style="color:rgba(255,255,255,.78)">Ben konuşurken o, kulübümüz için bir uygulamanın ana ekranını tasarlıyor ve kodluyor. Sunumun sonunda birlikte bakacağız.</p>
+    <div class="fade d3" style="margin-top:auto;display:flex;gap:56px;align-items:center;font-family:var(--mono);font-size:22px;letter-spacing:.14em;text-transform:uppercase">
+      <span style="display:flex;align-items:center;gap:16px"><span style="width:14px;height:14px;border-radius:50%;background:#4fbf8b;box-shadow:0 0 0 6px rgba(79,191,139,.18)"></span>Ajan çalışıyor</span>
+      <span style="color:rgba(255,255,255,.55)">Görev · Dashboard tasarımı</span>
+      <span style="color:rgba(255,255,255,.55)">İnsan · Siz ve ben</span>
+    </div>
+  </div>
+  <aside class="notes" data-time="0:30">
+    <p>Az önce gördüğünüz şey bir sohbet değildi. Yapay zekâya bir iş tanımı verdim ve o şu an kendi başına çalışıyor.</p>
+    <p>Bu konuşmanın ana fikri de bu: yapay zekâ artık sadece soru sorduğumuz bir araç değil, iş yaptırdığımız bir çalışma arkadaşı.</p>
+  </aside>
+</section>
+
+<!-- ════════════ 03 · ARAÇ ≠ SÜREÇ ════════════ -->
+<section class="slide" data-title="Araç kullanmak ≠ süreç dönüştürmek">
+  <div class="pad">
+    <div class="kicker">01 — Değişen dünya</div>
+    <h2 class="h2" style="margin-top:28px">Araç kullanmak, süreci <em>dönüştürmek</em> değildir.</h2>
+    <div class="rule"></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:40px;margin-top:8px">
+      <div class="card fade d1" style="padding:48px 52px">
+        <div class="kicker" style="color:var(--silver)">Araç kullanan kulüp</div>
+        <p style="font-family:var(--serif);font-size:42px;margin:18px 0 28px;color:var(--ink)">“Bana bir duyuru yaz.”</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:18px;font-size:26px;color:var(--muted)">
+          <li>— Her seferinde kulübü sıfırdan anlatır</li>
+          <li>— Çıktıyı kopyala-yapıştır ile taşır</li>
+          <li>— Zaman kazanır, ama iş aynı kalır</li>
+        </ul>
+      </div>
+      <div class="card fade d2" style="padding:48px 52px;background:var(--bordo);border-color:var(--bordo);color:#fff">
+        <div class="kicker" style="color:rgba(255,255,255,.72)">Süreci dönüştüren kulüp</div>
+        <p style="font-family:var(--serif);font-size:42px;margin:18px 0 28px">Toplantı notu → görev → duyuru</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:18px;font-size:26px;color:rgba(255,255,255,.88)">
+          <li>— Kulübün bağlamını bir kez tanımlar</li>
+          <li>— Adımları birbirine bağlar</li>
+          <li>— İnsan onaylar, akış ilerler</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>03</span></div>
+  <aside class="notes" data-time="1:00">
+    <p>Çoğumuz yapay zekâyı bir araç gibi kullanıyoruz: bir metin yazdırıyoruz, kopyalıyoruz, yapıştırıyoruz. Bu güzel, zaman kazandırıyor.</p>
+    <p>Ama asıl fark, yapay zekâyı bir işin akışına yerleştirdiğimizde ortaya çıkıyor. Toplantıdan çıkan karar kendiliğinden göreve, görev de duyuruya dönüşüyorsa artık sadece hız kazanmıyoruz; çalışma biçimimiz değişiyor.</p>
+    <p>Bugünün sonunda sağdaki kutuyu canlı olarak göreceksiniz.</p>
+  </aside>
+</section>
+
+<!-- ════════════ 04 · İNSANIN ROLÜ ════════════ -->
+<section class="slide" data-title="İnsanın rolü">
+  <div class="pad">
+    <div class="kicker">01 — Değişen dünya</div>
+    <h2 class="h2" style="margin-top:28px;max-width:1500px">Yapay zekâ çağında değerimiz, ne yaptığımızdan çok neye <em>karar</em> verdiğimizde.</h2>
+    <div class="rule"></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:0;margin-top:auto;border-top:1px solid var(--line)">
+      <div class="fade d1" style="padding:44px 48px 0 0">
+        <div class="num">01</div>
+        <h3 style="font-family:var(--serif);font-size:48px;font-weight:500;margin:14px 0 12px;color:var(--ink)">Problemi tanımla</h3>
+        <p style="font-size:24px;color:var(--muted);line-height:1.5">Neyi, kim için, neden çözüyoruz?</p>
+      </div>
+      <div class="fade d2" style="padding:44px 48px 0;border-left:1px solid var(--line)">
+        <div class="num">02</div>
+        <h3 style="font-family:var(--serif);font-size:48px;font-weight:500;margin:14px 0 12px;color:var(--ink)">Bağlamı ver</h3>
+        <p style="font-size:24px;color:var(--muted);line-height:1.5">Kulübü, kitleyi, kuralları anlat.</p>
+      </div>
+      <div class="fade d3" style="padding:44px 0 0 48px;border-left:1px solid var(--line)">
+        <div class="num">03</div>
+        <h3 style="font-family:var(--serif);font-size:48px;font-weight:500;margin:14px 0 12px;color:var(--bordo)">Sonucu denetle</h3>
+        <p style="font-size:24px;color:var(--muted);line-height:1.5">Doğrula, düzelt, sorumluluğu al.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>04</span></div>
+  <aside class="notes" data-time="0:45">
+    <p>Peki bu durumda biz ne yapıyoruz? Üç şey: problemi doğru tanımlıyoruz, yapay zekâya doğru bağlamı veriyoruz ve sonucu denetliyoruz.</p>
+    <p>Bu üçü de yazılım bilgisi gerektirmiyor. Bir kulüp yöneticisinin zaten her gün yaptığı şeyler.</p>
+  </aside>
+</section>
+
+<!-- ════════════ 05 · GERÇEK PROBLEMLER ════════════ -->
+<section class="slide on-stone" data-title="Kulüplerin gerçek problemleri">
+  <div class="pad">
+    <div class="kicker">02 — Kulüplerin gerçek hayatı</div>
+    <h2 class="h2" style="margin-top:28px">Tanıdık <em>geldi</em> mi?</h2>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px">
+      <div class="card fade" style="padding:30px 34px"><div class="num">01</div><p style="font-size:28px;margin-top:10px;color:var(--ink)">Yönetim kurulu her yıl değişiyor</p></div>
+      <div class="card fade d1" style="padding:30px 34px"><div class="num">02</div><p style="font-size:28px;margin-top:10px;color:var(--ink)">Bilgi WhatsApp gruplarında kayboluyor</p></div>
+      <div class="card fade d1" style="padding:30px 34px"><div class="num">03</div><p style="font-size:28px;margin-top:10px;color:var(--ink)">Toplantılar karara dönüşmüyor</p></div>
+      <div class="card fade d2" style="padding:30px 34px"><div class="num">04</div><p style="font-size:28px;margin-top:10px;color:var(--ink)">Gönüllüler zamanla kopuyor</p></div>
+      <div class="card fade d2" style="padding:30px 34px"><div class="num">05</div><p style="font-size:28px;margin-top:10px;color:var(--ink)">Etkinlik planı tek kişinin aklında</p></div>
+      <div class="card fade d3" style="padding:30px 34px"><div class="num">06</div><p style="font-size:28px;margin-top:10px;color:var(--ink)">Sponsor bulmak şansa kalıyor</p></div>
+      <div class="card fade d3" style="padding:30px 34px"><div class="num">07</div><p style="font-size:28px;margin-top:10px;color:var(--ink)">Sosyal medya son dakikaya kalıyor</p></div>
+      <div class="card fade d4" style="padding:30px 34px"><div class="num">08</div><p style="font-size:28px;margin-top:10px;color:var(--ink)">Etkinlikten sonra etki ölçülmüyor</p></div>
+      <div class="card fade d4" style="padding:30px 34px;border-color:var(--bordo)"><div class="num" style="color:var(--bordo)">09</div><p style="font-size:28px;margin-top:10px;color:var(--ink)">Devir-teslim bir klasörden ibaret</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>05</span></div>
+  <aside class="notes" data-time="1:15">
+    <p>Bir kulüpte görev aldıysanız bunların çoğunu yaşamışsınızdır. Salona sor: "Hangisi sizin kulübünüzde en çok yaşanıyor?" (2-3 cevap al.)</p>
+    <p>Dikkat ederseniz bunların hiçbiri "fikir eksikliği" değil. Hepsi operasyon: bilgi taşıma, yeniden yazma, hatırlama, takip etme.</p>
+    <p>En sonuncusu en kritik olanı: kurumsal hafıza. Yönetim değişince kulüp her yıl sıfırdan başlıyor.</p>
+  </aside>
+</section>
+
+<!-- ════════════ 06 · ETKİNLİĞİN ANATOMİSİ ════════════ -->
+<section class="slide" data-title="Bir etkinliğin anatomisi">
+  <div class="pad">
+    <div class="kicker">02 — Kulüplerin gerçek hayatı</div>
+    <h2 class="h2" style="margin-top:28px;max-width:1450px">Bir etkinlik için kaç farklı belge, duyuru ve <em>iletişim</em> hazırlıyorsunuz?</h2>
+    <div style="display:grid;grid-template-columns:420px 1fr;gap:72px;margin-top:64px;align-items:start">
+      <div class="fade d1">
+        <div style="font-family:var(--serif);font-size:260px;line-height:.8;color:var(--bordo);font-weight:500">21</div>
+        <p style="font-size:26px;color:var(--muted);margin-top:28px;line-height:1.45">Ve çoğu, <b style="color:var(--ink);font-weight:500">aynı bilginin</b> farklı biçimlerde yeniden yazılması.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-content:flex-start">
+        <span class="chip" style="transition-delay:.05s">Toplantı notu</span><span class="chip" style="transition-delay:.1s">Görev listesi</span><span class="chip" style="transition-delay:.15s">Mekân yazışması</span><span class="chip" style="transition-delay:.2s">Konuşmacı daveti</span><span class="chip" style="transition-delay:.25s">Sponsor e-postası</span><span class="chip" style="transition-delay:.3s">Sponsorluk dosyası</span><span class="chip" style="transition-delay:.35s">Bütçe tablosu</span><span class="chip" style="transition-delay:.4s">Gönüllü çağrısı</span><span class="chip" style="transition-delay:.45s">Kayıt formu</span><span class="chip" style="transition-delay:.5s">Afiş</span><span class="chip" style="transition-delay:.55s">Instagram gönderisi</span><span class="chip" style="transition-delay:.6s">Instagram hikâyesi</span><span class="chip" style="transition-delay:.65s">WhatsApp duyurusu</span><span class="chip" style="transition-delay:.7s">E-posta daveti</span><span class="chip" style="transition-delay:.75s">LinkedIn paylaşımı</span><span class="chip" style="transition-delay:.8s">Hatırlatma mesajı</span><span class="chip" style="transition-delay:.85s">Gün akışı</span><span class="chip" style="transition-delay:.9s">Teşekkür e-postası</span><span class="chip" style="transition-delay:.95s">Geri bildirim anketi</span><span class="chip" style="transition-delay:1s">Etki raporu</span><span class="chip" style="transition-delay:1.05s;border-color:var(--bordo);color:var(--bordo)">Devir-teslim notu</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>06</span></div>
+  <aside class="notes" data-time="1:00">
+    <p><b>Salona soru:</b> "Bir öğrenci kulübünün etkinlik düzenlemek için yaptığı işleri düşünün. Bir etkinlik için kaç farklı belge, duyuru ve iletişim çalışması yapmanız gerekiyor?" (Birkaç tahmin al.)</p>
+    <p>Bizim saydığımız 21. Ama asıl önemli olan sayı değil: Instagram gönderisi, WhatsApp duyurusu, e-posta daveti... hepsi aynı bilgiden çıkıyor. Tarih, yer, konu, kitle.</p>
+    <p>İşte yapay zekânın en hızlı değer yarattığı yer burası. Birazdan tam olarak bunu birlikte kodlayacağız.</p>
+  </aside>
+</section>
+
+<!-- ════════════ 07 · ALTI TEMA ════════════ -->
+<section class="slide" data-title="Altı temada yapay zekâ fırsatları">
+  <div class="pad" style="padding-top:92px">
+    <div class="kicker">03 — Altı temada fırsatlar</div>
+    <h2 class="h2" style="margin-top:24px">Her tema için bir <em>çalışma arkadaşı</em>.</h2>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px">
+      <div class="card fade" style="padding:34px 38px"><div class="kicker" style="font-size:15px">Ekip ve Yönetişim</div><p style="font-family:var(--serif);font-size:34px;line-height:1.15;margin:14px 0;color:var(--ink)">Toplantı notundan karar, sorumlu ve son tarih</p><p style="font-family:var(--mono);font-size:15px;color:var(--silver);letter-spacing:.04em">Claude · ChatGPT · Notion AI</p></div>
+      <div class="card fade d1" style="padding:34px 38px"><div class="kicker" style="font-size:15px">Üye ve Gönüllü Yönetimi</div><p style="font-family:var(--serif);font-size:34px;line-height:1.15;margin:14px 0;color:var(--ink)">Yetkinliğe göre görev önerisi ve iletişim planı</p><p style="font-family:var(--mono);font-size:15px;color:var(--silver);letter-spacing:.04em">Google Forms · Sheets · Claude</p></div>
+      <div class="card fade d2" style="padding:34px 38px;background:var(--bordo);border-color:var(--bordo)"><div class="kicker" style="font-size:15px;color:rgba(255,255,255,.75)">İletişim ve Sosyal Medya</div><p style="font-family:var(--serif);font-size:34px;line-height:1.15;margin:14px 0;color:#fff">Tek etkinlik bilgisinden tüm kanallara içerik</p><p style="font-family:var(--mono);font-size:15px;color:rgba(255,255,255,.65);letter-spacing:.04em">Claude · Canva · Meta Business Suite</p></div>
+      <div class="card fade d3" style="padding:34px 38px"><div class="kicker" style="font-size:15px">Paydaş İlişkileri ve Kaynak</div><p style="font-family:var(--serif);font-size:34px;line-height:1.15;margin:14px 0;color:var(--ink)">Sponsor çerçevesi ve kişiselleştirilmiş teklif</p><p style="font-family:var(--mono);font-size:15px;color:var(--silver);letter-spacing:.04em">Claude · Gmail · CRM tablosu</p></div>
+      <div class="card fade d4" style="padding:34px 38px"><div class="kicker" style="font-size:15px">Dijital Dönüşüm ve YZ</div><p style="font-family:var(--serif);font-size:34px;line-height:1.15;margin:14px 0;color:var(--ink)">Form, tablo, otomasyon ve kurumsal hafıza</p><p style="font-family:var(--mono);font-size:15px;color:var(--silver);letter-spacing:.04em">Zapier · Make · Notion · Drive</p></div>
+      <div class="card fade d5" style="padding:34px 38px"><div class="kicker" style="font-size:15px">Etkinlik ve Sosyal Etki</div><p style="font-family:var(--serif);font-size:34px;line-height:1.15;margin:14px 0;color:var(--ink)">Plan, takvim, geri bildirim analizi, etki raporu</p><p style="font-family:var(--mono);font-size:15px;color:var(--silver);letter-spacing:.04em">Claude · Forms · Looker Studio</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>07</span></div>
+  <aside class="notes" data-time="1:30">
+    <p>Bugünkü etkinliğin altı çalışma teması var; her biri için yapay zekânın somut bir karşılığı var.</p>
+    <p>Hepsini tek tek anlatmayacağım; her birinin hazır prompt'larını sonunda vereceğim 20 taktik kartında bulacaksınız.</p>
+    <p>Bordo olan kutu bugün canlı kodlayacağımız modül: İletişim. Diğerleri de uygulamanın içinde hazır, sonda kısaca göstereceğim.</p>
+    <p>Araç isimleri örnek; önemli olan araç değil, hangi işi kime devrettiğiniz.</p>
+  </aside>
+</section>
+
+<!-- ════════════ 08 · MERDİVEN ════════════ -->
+<section class="slide" data-title="Prompt'tan ajana">
+  <div class="pad" style="padding-top:92px">
+    <div class="kicker">04 — Çalışma modelinin değişimi</div>
+    <h2 class="h2" style="margin-top:24px">Aynı iş, dört <em>olgunluk</em> seviyesi.</h2>
+    <p style="font-size:24px;color:var(--muted);margin-top:14px">Örnek iş: <b style="color:var(--ink);font-weight:500">Kampüste Yapay Zekâ Zirvesi'nin duyurusu</b></p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:auto;align-items:end">
+      <div class="fade d1" style="height:330px;border-top:3px solid var(--silver);background:#fff;border-radius:0 0 8px 8px;padding:30px 30px;box-shadow:0 24px 48px -30px rgba(40,30,20,.4)">
+        <div class="num">01</div><div style="font-family:var(--serif);font-size:38px;font-weight:500;color:var(--ink);margin:8px 0 4px">Prompt</div><div class="kicker" style="font-size:13px;color:var(--silver)">Prompt Engineering</div>
+        <p style="font-size:21px;color:var(--muted);margin-top:18px;line-height:1.45">“15 Ocak'taki zirve için heyecanlı bir Instagram duyurusu yaz.”</p>
+      </div>
+      <div class="fade d2" style="height:420px;border-top:3px solid var(--antrasit);background:#fff;border-radius:0 0 8px 8px;padding:30px 30px;box-shadow:0 24px 48px -30px rgba(40,30,20,.4)">
+        <div class="num">02</div><div style="font-family:var(--serif);font-size:38px;font-weight:500;color:var(--ink);margin:8px 0 4px">Bağlam</div><div class="kicker" style="font-size:13px;color:var(--silver)">Context Engineering</div>
+        <p style="font-size:21px;color:var(--muted);margin-top:18px;line-height:1.45">Kulübün tonu, hedef kitle, kurumsal kurallar ve geçmiş duyurular bir kez yazılır; her istekte hazırdır.</p>
+      </div>
+      <div class="fade d3" style="height:510px;border-top:3px solid var(--lacivert);background:#fff;border-radius:0 0 8px 8px;padding:30px 30px;box-shadow:0 24px 48px -30px rgba(40,30,20,.4)">
+        <div class="num">03</div><div style="font-family:var(--serif);font-size:38px;font-weight:500;color:var(--ink);margin:8px 0 4px">İş akışı</div><div class="kicker" style="font-size:13px;color:var(--silver)">Workflow Automation</div>
+        <p style="font-size:21px;color:var(--muted);margin-top:18px;line-height:1.45">Toplantıda etkinlik kararı alınınca görevler çıkar, duyuru seti hazırlanır, onaya düşer.</p>
+      </div>
+      <div class="fade d4" style="height:600px;background:var(--bordo);color:#fff;border-radius:8px;padding:30px 30px">
+        <div class="num" style="color:rgba(255,255,255,.7)">04</div><div style="font-family:var(--serif);font-size:38px;font-weight:500;margin:8px 0 4px">Ajan</div><div class="kicker" style="font-size:13px;color:rgba(255,255,255,.7)">AI Agent</div>
+        <p style="font-size:21px;color:rgba(255,255,255,.88);margin-top:18px;line-height:1.45">“Zirveye hazırlan.” Ajan adımları kendisi planlar, taslakları üretir, eksik bilgiyi size sorar.</p>
+        <p style="font-size:19px;color:rgba(255,255,255,.7);margin-top:22px;line-height:1.45;border-top:1px solid rgba(255,255,255,.25);padding-top:18px">Az önce arka planda başlattığım şey tam olarak bu.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>08</span></div>
+  <aside class="notes" data-time="1:30">
+    <p>Bu kavramları teknik ders gibi değil, tek bir iş üzerinden anlatayım: zirvenin duyurusu.</p>
+    <p><b>Prompt:</b> iyi bir istek yazmak. Herkesin başladığı yer. <b>Bağlam:</b> kulübü her seferinde yeniden anlatmamak; bir kez yazıyoruz, yapay zekâ hep biliyor. Birazdan bunun gerçek bir dosyasını göstereceğim.</p>
+    <p><b>İş akışı:</b> adımları birbirine bağlamak. <b>Ajan:</b> hedefi veriyoruz, yolu o buluyor. Arka planda çalışan ajan bu.</p>
+    <p>Merdivenin her basamağında insanın rolü azalmıyor; değişiyor.</p>
+  </aside>
+</section>
+
+<!-- ════════════ 09 · HUMAN IN THE LOOP ════════════ -->
+<section class="slide on-dark" data-title="Son söz insanın">
+  <div class="pad">
+    <div class="kicker">04 — Human in the Loop · YZ destekli karar</div>
+    <h2 class="h1" style="margin-top:32px">Son söz <em>insanın</em>.</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);margin-top:auto;border-top:1px solid rgba(255,255,255,.2)">
+      <div class="fade d1" style="padding:40px 36px 0 0"><div class="kicker" style="color:var(--bordo-light)">Yapay zekâ</div><p style="font-family:var(--serif);font-size:44px;margin:12px 0">Önerir</p><p style="font-size:22px;color:rgba(255,255,255,.7);line-height:1.5">3 tarih seçeneği, artı ve eksileriyle</p></div>
+      <div class="fade d2" style="padding:40px 36px 0;border-left:1px solid rgba(255,255,255,.2)"><div class="kicker" style="color:#fff">İnsan</div><p style="font-family:var(--serif);font-size:44px;margin:12px 0">Karar verir</p><p style="font-size:22px;color:rgba(255,255,255,.7);line-height:1.5">Yönetim kurulu finaller haftasını bilir</p></div>
+      <div class="fade d3" style="padding:40px 36px 0;border-left:1px solid rgba(255,255,255,.2)"><div class="kicker" style="color:var(--bordo-light)">Yapay zekâ</div><p style="font-family:var(--serif);font-size:44px;margin:12px 0">Hazırlar</p><p style="font-size:22px;color:rgba(255,255,255,.7);line-height:1.5">Duyuru, e-posta ve görev listesi taslağı</p></div>
+      <div class="fade d4" style="padding:40px 0 0 36px;border-left:1px solid rgba(255,255,255,.2)"><div class="kicker" style="color:#fff">İnsan</div><p style="font-family:var(--serif);font-size:44px;margin:12px 0">Onaylar</p><p style="font-size:22px;color:rgba(255,255,255,.7);line-height:1.5">“Gönder” butonuna siz basarsınız</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>09</span></div>
+  <aside class="notes" data-time="0:45">
+    <p>Human in the loop, yani döngüde insan: yapay zekâ önerir ve hazırlar; insan karar verir ve onaylar.</p>
+    <p>Yapay zekâ destekli karar da bu demek: yapay zekâ seçenekleri ve gerekçeleri ortaya koyar, ama finaller haftasının ne zaman olduğunu, hocanın hangi gün müsait olduğunu bilen sizsiniz.</p>
+    <p>Birazdan göreceğiniz uygulamada her çıktının üstünde "Bu bir taslaktır" yazıyor. Bilerek.</p>
+  </aside>
+</section>
+
+<!-- ════════════ 10 · GÜVENLİK VE ETİK ════════════ -->
+<section class="slide" data-title="Güvenlik ve etik">
+  <div class="pad">
+    <div class="kicker">04 — Sorumlu kullanım</div>
+    <h2 class="h2" style="margin-top:28px">Hız kazanırken <em>güveni</em> kaybetmemek.</h2>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:20px;margin-top:64px">
+      <div class="card fade" style="padding:32px"><div class="num">01</div><p style="font-family:var(--serif);font-size:32px;margin:12px 0 8px;color:var(--ink)">Kişisel veri yüklemeyin</p><p style="font-size:19px;color:var(--muted)">Telefon, kimlik no, sağlık bilgisi: KVKK.</p></div>
+      <div class="card fade d1" style="padding:32px"><div class="num">02</div><p style="font-family:var(--serif);font-size:32px;margin:12px 0 8px;color:var(--ink)">Üye verisi emanettir</p><p style="font-size:19px;color:var(--muted)">Gönüllü listeleri izinle ve gerektiği kadar.</p></div>
+      <div class="card fade d2" style="padding:32px"><div class="num">03</div><p style="font-family:var(--serif);font-size:32px;margin:12px 0 8px;color:var(--ink)">Gizli bilgi gizli kalır</p><p style="font-size:19px;color:var(--muted)">Sözleşme, bütçe detayı, şifre paylaşılmaz.</p></div>
+      <div class="card fade d3" style="padding:32px"><div class="num">04</div><p style="font-family:var(--serif);font-size:32px;margin:12px 0 8px;color:var(--ink)">Anahtarlar sunucuda</p><p style="font-size:19px;color:var(--muted)">API anahtarı koda, ekrana, gruba girmez.</p></div>
+      <div class="card fade d2" style="padding:32px"><div class="num">05</div><p style="font-family:var(--serif);font-size:32px;margin:12px 0 8px;color:var(--ink)">Her çıktıyı doğrulayın</p><p style="font-size:19px;color:var(--muted)">Tarih, isim, sayı ve iddialar.</p></div>
+      <div class="card fade d3" style="padding:32px"><div class="num">06</div><p style="font-family:var(--serif);font-size:32px;margin:12px 0 8px;color:var(--ink)">Halüsinasyona dikkat</p><p style="font-size:19px;color:var(--muted)">Yapay zekâ bilmediğini uydurabilir.</p></div>
+      <div class="card fade d4" style="padding:32px"><div class="num">07</div><p style="font-family:var(--serif);font-size:32px;margin:12px 0 8px;color:var(--ink)">İnsan denetimi şart</p><p style="font-size:19px;color:var(--muted)">Yayınlayan, sorumluluğu alandır.</p></div>
+      <div class="card fade d5" style="padding:32px"><div class="num">08</div><p style="font-family:var(--serif);font-size:32px;margin:12px 0 8px;color:var(--ink)">Telif ve içerik</p><p style="font-size:19px;color:var(--muted)">Görsel ve metnin hakkını kontrol edin.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Yapay Zekâ Çağında Öğrenci Kulüpleri</span><span class="sep"></span><span>10</span></div>
+  <aside class="notes" data-time="1:15">
+    <p>Hızlanmanın bir bedeli olmamalı. Sekiz kural; en önemlileri ilk ikisi: üyelerinizin kişisel verisi size emanet. Bir gönüllü listesini telefon numaralarıyla birlikte bir yapay zekâ aracına yapıştırmayın.</p>
+    <p>Halüsinasyon: yapay zekâ emin görünerek yanlış söyleyebilir. Bugün göreceğiniz uygulama, bilmediği konuşmacı adını uydurmak yerine köşeli parantez koyacak şekilde ayarlandı.</p>
+    <p>Ve API anahtarı: sahnede de göreceksiniz, kodun içinde değil, sadece sunucuda duruyor.</p>
+  </aside>
+</section>
+
+<!-- ════════════ 11 · ALINTI ════════════ -->
+<section class="slide on-stone" data-title="Ana fikir">
+  <img class="wm" src="assets/brand/mark-bordo.svg" style="left:110px;top:110px;width:120px;opacity:.14" alt="">
+  <div class="pad" style="justify-content:center;padding:0 200px">
+    <p class="fade" style="font-family:var(--serif);font-size:84px;line-height:1.15;color:var(--ink);letter-spacing:-.01em">Yapay zekâya bir şey <em style="color:var(--bordo)">yazdırmak</em> başka, yapay zekâyı bir iş sürecinin <em style="color:var(--bordo)">parçası</em> hâline getirmek başka.</p>
+    <div class="rule fade d1"></div>
+    <div class="kicker fade d2" style="color:var(--muted)">Bugünün ana fikri</div>
+  </div>
+  <aside class="notes" data-time="0:30">
+    <p>Bugün aklınızda tek bir cümle kalacaksa bu olsun. (Kısa bir duraklama.)</p>
+  </aside>
+</section>
+
+<!-- ════════════ 12 · CANLI UYGULAMAYA GEÇİŞ ════════════ -->
+<section class="slide on-bordo" data-title="Canlı uygulamaya geçiş">
+  <div class="frame"></div>
+  <img class="wm" src="assets/brand/mark-white.svg" style="right:-90px;bottom:-120px;width:640px;opacity:.07" alt="">
+  <div class="pad" style="padding:140px 150px">
+    <div class="kicker fade">05 — Canlı uygulama · AI Club Copilot</div>
+    <p class="fade d1" style="font-family:var(--serif);font-size:40px;color:rgba(255,255,255,.8);margin-top:46px;max-width:1400px;line-height:1.3">Şimdiye kadar yapay zekânın neler yapabileceğini konuştuk.</p>
+    <h2 class="h1 fade d2" style="margin-top:26px;max-width:1550px">Şimdi bir kulübün gerçek problemlerini çözen küçük bir dijital çalışma arkadaşını <em>birlikte</em> geliştirelim.</h2>
+    <div class="foot" style="left:150px;right:150px;bottom:110px"><span>Önce: arka plandaki ajan ne yaptı?</span><span class="sep"></span><span>Terminale geçiyoruz</span></div>
+  </div>
+  <aside class="notes" data-time="0:30">
+    <p>Bu cümleyi söyle, sonra tarayıcıya geç: localhost:5173. Önce ajanın yaptığı dashboard'u göster.</p>
+    <p>Ajan bitmediyse: "Hâlâ çalışıyor, bakın ne yapıyor" de ve terminali göster. Bozulduysa: <code>git checkout -f stage-1</code>.</p>
+  </aside>
+</section>
+
+<!-- ════════════ 13 · KAPANIŞ ════════════ -->
+<section class="slide" data-title="Kapanış">
+  <div class="pad">
+    <img src="assets/brand/logo-primary.svg" alt="İbn Haldun Üniversitesi" style="width:300px">
+    <div style="display:grid;grid-template-columns:1fr 400px;gap:110px;margin-top:auto;align-items:end">
+      <div>
+        <div class="kicker">Kapanış</div>
+        <p style="font-family:var(--serif);font-size:70px;line-height:1.12;color:var(--ink);margin-top:30px;letter-spacing:-.01em">Yapay zekâyı kullanmak için yazılımcı olmanız gerekmiyor. Bir problemi doğru tanımlayabiliyorsanız, yapay zekâ ile <em style="color:var(--bordo)">çözüm</em> geliştirmeye başlayabilirsiniz.</p>
+      </div>
+      <div style="text-align:left">
+        <div id="qr" style="width:400px;height:400px;border:1px solid var(--line);border-radius:8px;background:repeating-linear-gradient(45deg,rgba(52,61,69,.06) 0 10px,transparent 10px 20px);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:16px;color:var(--silver);letter-spacing:.14em">QR · YAKINDA</div>
+        <p style="font-family:var(--serif);font-size:34px;color:var(--ink);margin-top:22px;line-height:1.15">Öğrenci Kulüpleri İçin 20 Yapay Zekâ Taktik Kartı</p>
+        <p style="font-family:var(--mono);font-size:16px;color:var(--muted);margin-top:10px;letter-spacing:.06em">Kopyalanabilir prompt'lar · ücretsiz</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>İbn Haldun Üniversitesi</span><span class="sep"></span><span>Teşekkürler</span></div>
+  <aside class="notes" data-time="2:00">
+    <p>"Artık sadece yapay zekâya soru sormuyoruz. Bir iş sürecini yapay zekâ ile yeniden tasarlıyoruz."</p>
+    <p>Kapanış cümlesini oku. QR kodu göster: 20 taktik kartı, altı temada, hepsi kopyalanabilir prompt'larla.</p>
+    <p>Soru-cevaba geç.</p>
+  </aside>
+</section>
+
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter"></div>
+<div class="notes-panel" id="notesPanel"><div class="meta" id="notesMeta"></div><div id="notesBody"></div></div>
+
+<script>
+(() => {
+  const deck = document.getElementById('deck')
+  const slides = [...deck.querySelectorAll('.slide')]
+  const presenter = new URLSearchParams(location.search).has('presenter')
+  const channel = 'BroadcastChannel' in window ? new BroadcastChannel('ihu-deck') : null
+  let i = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1))
+
+  function notesOf(n) {
+    const a = slides[n].querySelector('.notes')
+    return { html: a ? a.innerHTML : '', time: a?.dataset.time || '', title: slides[n].dataset.title || '' }
+  }
+
+  function show(n, broadcast = true) {
+    i = Math.min(slides.length - 1, Math.max(0, n))
+    slides.forEach((s, k) => s.classList.toggle('active', k === i))
+    history.replaceState(null, '', (presenter ? '?presenter' : location.pathname.split('/').pop() || '') + '#' + (i + 1))
+    document.getElementById('progress').style.width = ((i + 1) / slides.length) * 100 + '%'
+    document.getElementById('counter').textContent = `${i + 1} / ${slides.length}`
+    const nt = notesOf(i)
+    document.getElementById('notesMeta').textContent = `${i + 1} · ${nt.title} · ≈ ${nt.time}`
+    document.getElementById('notesBody').innerHTML = nt.html
+    if (presenter) renderPresenter()
+    if (broadcast && channel) channel.postMessage({ slide: i })
+  }
+
+  function fit(el, box) {
+    const s = Math.min(box.width / 1920, box.height / 1080)
+    el.style.transform = `translate(${-960 * s}px, ${-540 * s}px) scale(${s})`
+    if (presenter) el.style.transform = `scale(${s})`
+  }
+
+  function onResize() {
+    if (presenter) return renderPresenter()
+    fit(deck, { width: innerWidth, height: innerHeight })
+  }
+
+  // ── Sunucu görünümü: ?presenter
+  let t0 = null
+  function renderPresenter() {
+    const nt = notesOf(i)
+    document.getElementById('pvNotes').innerHTML = `<div class="pv-label" style="margin-bottom:12px">${i + 1} / ${slides.length} · ${nt.title} · ≈ ${nt.time}</div>` + nt.html
+    document.getElementById('pvNext').textContent = slides[i + 1] ? `Sonraki: ${slides[i + 1].dataset.title}` : 'Son slayt'
+    const frame = document.getElementById('pvFrame')
+    fit(deck, frame.getBoundingClientRect())
+  }
+  if (presenter) {
+    document.body.classList.add('presenter')
+    const wrap = document.createElement('div')
+    wrap.className = 'pv'
+    wrap.innerHTML = `<div class="pv-col"><div class="pv-label">Şu anki slayt</div><div class="pv-frame" id="pvFrame"></div>
+      <div class="pv-time"><b id="pvClock">00:00</b><span>geçen süre · tıklayınca sıfırla</span><span id="pvNow"></span></div></div>
+      <div class="pv-col"><div class="pv-label" id="pvNext"></div><div class="pv-notes" id="pvNotes"></div></div>`
+    document.body.prepend(wrap)
+    document.getElementById('pvFrame').appendChild(deck)
+    ;['progress', 'counter', 'notesPanel'].forEach((id) => document.getElementById(id).remove())
+    t0 = Date.now()
+    document.getElementById('pvClock').onclick = () => (t0 = Date.now())
+    setInterval(() => {
+      const s = Math.floor((Date.now() - t0) / 1000)
+      document.getElementById('pvClock').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
+      document.getElementById('pvNow').textContent = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+    }, 1000)
+  }
+
+  channel && (channel.onmessage = (e) => show(e.data.slide, false))
+
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1) }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1) }
+    else if (e.key === 'Home') show(0)
+    else if (e.key === 'End') show(slides.length - 1)
+    else if (e.key === 'n' || e.key === 'N') document.getElementById('notesPanel')?.classList.toggle('open')
+    else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+    else if (e.key === 'p' || e.key === 'P') window.open(location.pathname + '?presenter#' + (i + 1), 'ihu-presenter', 'width=1400,height=820')
+  })
+  if (!presenter) addEventListener('click', (e) => { if (e.clientX > innerWidth * 0.5) show(i + 1); else show(i - 1) })
+  addEventListener('resize', onResize)
+  addEventListener('hashchange', () => show((parseInt(location.hash.slice(1)) || 1) - 1, false))
+  onResize()
+  show(i)
+})()
+</script>
+</body>
+</html>
