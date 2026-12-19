@@ -5,3 +5,9 @@ dist/
 .env.*
 !.env.example
 *.log
+
+# Kişisel çalışma notları ve yayına girmeyecek dosyalar
+DETAILS.md
+PLAN.md
+davetiye.pdf
+.claude/settings.local.json
