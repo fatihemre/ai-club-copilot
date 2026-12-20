@@ -1,0 +1,8 @@
+# Gizli anahtarlar ASLA imaja girmez; anahtar çalışma zamanında ortam değişkeniyle verilir.
+.env
+.env.*
+node_modules
+dist
+dist-server
+*.log
+.DS_Store
