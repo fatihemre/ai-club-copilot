@@ -616,11 +616,13 @@ body.presenter{overflow:auto;background:#15191d;color:#edeae4;font-family:var(--
     i = Math.min(slides.length - 1, Math.max(0, n))
     slides.forEach((s, k) => s.classList.toggle('active', k === i))
     history.replaceState(null, '', (presenter ? '?presenter' : location.pathname.split('/').pop() || '') + '#' + (i + 1))
-    document.getElementById('progress').style.width = ((i + 1) / slides.length) * 100 + '%'
-    document.getElementById('counter').textContent = `${i + 1} / ${slides.length}`
+    // Sunucu görünümünde bu öğeler kaldırılır; yoksa atla (yoksa hata notların güncellenmesini durdurur).
+    const $ = (id) => document.getElementById(id)
+    if ($('progress')) $('progress').style.width = ((i + 1) / slides.length) * 100 + '%'
+    if ($('counter')) $('counter').textContent = `${i + 1} / ${slides.length}`
     const nt = notesOf(i)
-    document.getElementById('notesMeta').textContent = `${i + 1} · ${nt.title} · ≈ ${nt.time}`
-    document.getElementById('notesBody').innerHTML = nt.html
+    if ($('notesMeta')) $('notesMeta').textContent = `${i + 1} · ${nt.title} · ≈ ${nt.time}`
+    if ($('notesBody')) $('notesBody').innerHTML = nt.html
     if (presenter) renderPresenter()
     if (broadcast && channel) channel.postMessage({ slide: i })
   }
